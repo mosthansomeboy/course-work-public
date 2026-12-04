@@ -1,0 +1,13 @@
+﻿python.exe : Traceback (most recent call last):
+所在位置 行:1 字符: 60
++ ... .5上机\code"; & "D:\anaconda\envs\py310\python.exe" _diag_crf2.py 2>&1  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\书衣\Desktop\作业\2026秋冬课程作业\自然语言处理\11.5上机\code\_diag_crf2.py", line 14, in <module>
+    print("size:", os.path.getsize(tmp_path))
+  File "D:\anaconda\envs\py310\lib\genericpath.py", line 50, in getsize
+    return os.stat(filename).st_size
+FileNotFoundError: [WinError 2] 系统找不到指定的文件。: 'C:\\Users\\书衣\\Desktop\\作业\\2026秋冬课程作业\\自然语言处理\\11.5上机\\output\\_diag_mod
+el.crfsuite'

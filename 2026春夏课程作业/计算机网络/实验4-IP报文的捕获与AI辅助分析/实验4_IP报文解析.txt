@@ -1,0 +1,435 @@
+No.     Time           Source                Destination           Protocol Length Info
+    108 27.036342      10.169.195.71         39.156.70.46          ICMP     74     Echo (ping) request  id=0x0001, seq=1/256, ttl=128 (reply in 109)
+
+Frame 108: 74 bytes on wire (592 bits), 74 bytes captured (592 bits) on interface 0
+    Interface id: 0 (\Device\NPF_{519F1273-FECC-4508-8BED-C2F524D2BCA3})
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Jun 13, 2026 09:38:38.558432000 中国标准时间
+    [Time shift for this packet: 0.000000000 seconds]
+    Epoch Time: 1781314718.558432000 seconds
+    [Time delta from previous captured frame: 0.002237000 seconds]
+    [Time delta from previous displayed frame: 0.000000000 seconds]
+    [Time since reference or first frame: 27.036342000 seconds]
+    Frame Number: 108
+    Frame Length: 74 bytes (592 bits)
+    Capture Length: 74 bytes (592 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:icmp:data]
+    [Coloring Rule Name: ICMP]
+    [Coloring Rule String: icmp || icmpv6]
+Ethernet II, Src: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9), Dst: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Destination: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Source: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Type: IPv4 (0x0800)
+Internet Protocol Version 4, Src: 10.169.195.71, Dst: 39.156.70.46
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+    Total Length: 60
+    Identification: 0x4428 (17448)
+    Flags: 0x0000
+    Time to live: 128
+    Protocol: ICMP (1)
+    Header checksum: 0x0000 [validation disabled]
+    [Header checksum status: Unverified]
+    Source: 10.169.195.71
+    Destination: 39.156.70.46
+Internet Control Message Protocol
+    Type: 8 (Echo (ping) request)
+    Code: 0
+    Checksum: 0x4d5a [correct]
+    [Checksum Status: Good]
+    Identifier (BE): 1 (0x0001)
+    Identifier (LE): 256 (0x0100)
+    Sequence number (BE): 1 (0x0001)
+    Sequence number (LE): 256 (0x0100)
+    [Response frame: 109]
+    Data (32 bytes)
+
+0000  61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70   abcdefghijklmnop
+0010  71 72 73 74 75 76 77 61 62 63 64 65 66 67 68 69   qrstuvwabcdefghi
+        Data: 6162636465666768696a6b6c6d6e6f707172737475767761…
+        [Length: 32]
+
+No.     Time           Source                Destination           Protocol Length Info
+    109 27.134105      39.156.70.46          10.169.195.71         ICMP     74     Echo (ping) reply    id=0x0001, seq=1/256, ttl=52 (request in 108)
+
+Frame 109: 74 bytes on wire (592 bits), 74 bytes captured (592 bits) on interface 0
+    Interface id: 0 (\Device\NPF_{519F1273-FECC-4508-8BED-C2F524D2BCA3})
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Jun 13, 2026 09:38:38.656195000 中国标准时间
+    [Time shift for this packet: 0.000000000 seconds]
+    Epoch Time: 1781314718.656195000 seconds
+    [Time delta from previous captured frame: 0.097763000 seconds]
+    [Time delta from previous displayed frame: 0.097763000 seconds]
+    [Time since reference or first frame: 27.134105000 seconds]
+    Frame Number: 109
+    Frame Length: 74 bytes (592 bits)
+    Capture Length: 74 bytes (592 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:icmp:data]
+    [Coloring Rule Name: ICMP]
+    [Coloring Rule String: icmp || icmpv6]
+Ethernet II, Src: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f), Dst: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Destination: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Source: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Type: IPv4 (0x0800)
+Internet Protocol Version 4, Src: 39.156.70.46, Dst: 10.169.195.71
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+    Total Length: 60
+    Identification: 0x4428 (17448)
+    Flags: 0x0000
+    Time to live: 52
+    Protocol: ICMP (1)
+    Header checksum: 0x06df [validation disabled]
+    [Header checksum status: Unverified]
+    Source: 39.156.70.46
+    Destination: 10.169.195.71
+Internet Control Message Protocol
+    Type: 0 (Echo (ping) reply)
+    Code: 0
+    Checksum: 0x555a [correct]
+    [Checksum Status: Good]
+    Identifier (BE): 1 (0x0001)
+    Identifier (LE): 256 (0x0100)
+    Sequence number (BE): 1 (0x0001)
+    Sequence number (LE): 256 (0x0100)
+    [Request frame: 108]
+    [Response time: 97.763 ms]
+    Data (32 bytes)
+
+0000  61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70   abcdefghijklmnop
+0010  71 72 73 74 75 76 77 61 62 63 64 65 66 67 68 69   qrstuvwabcdefghi
+        Data: 6162636465666768696a6b6c6d6e6f707172737475767761…
+        [Length: 32]
+
+No.     Time           Source                Destination           Protocol Length Info
+    112 28.050539      10.169.195.71         39.156.70.46          ICMP     74     Echo (ping) request  id=0x0001, seq=2/512, ttl=128 (reply in 113)
+
+Frame 112: 74 bytes on wire (592 bits), 74 bytes captured (592 bits) on interface 0
+    Interface id: 0 (\Device\NPF_{519F1273-FECC-4508-8BED-C2F524D2BCA3})
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Jun 13, 2026 09:38:39.572629000 中国标准时间
+    [Time shift for this packet: 0.000000000 seconds]
+    Epoch Time: 1781314719.572629000 seconds
+    [Time delta from previous captured frame: 0.095351000 seconds]
+    [Time delta from previous displayed frame: 0.916434000 seconds]
+    [Time since reference or first frame: 28.050539000 seconds]
+    Frame Number: 112
+    Frame Length: 74 bytes (592 bits)
+    Capture Length: 74 bytes (592 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:icmp:data]
+    [Coloring Rule Name: ICMP]
+    [Coloring Rule String: icmp || icmpv6]
+Ethernet II, Src: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9), Dst: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Destination: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Source: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Type: IPv4 (0x0800)
+Internet Protocol Version 4, Src: 10.169.195.71, Dst: 39.156.70.46
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+    Total Length: 60
+    Identification: 0x4429 (17449)
+    Flags: 0x0000
+    Time to live: 128
+    Protocol: ICMP (1)
+    Header checksum: 0x0000 [validation disabled]
+    [Header checksum status: Unverified]
+    Source: 10.169.195.71
+    Destination: 39.156.70.46
+Internet Control Message Protocol
+    Type: 8 (Echo (ping) request)
+    Code: 0
+    Checksum: 0x4d59 [correct]
+    [Checksum Status: Good]
+    Identifier (BE): 1 (0x0001)
+    Identifier (LE): 256 (0x0100)
+    Sequence number (BE): 2 (0x0002)
+    Sequence number (LE): 512 (0x0200)
+    [Response frame: 113]
+    Data (32 bytes)
+
+0000  61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70   abcdefghijklmnop
+0010  71 72 73 74 75 76 77 61 62 63 64 65 66 67 68 69   qrstuvwabcdefghi
+        Data: 6162636465666768696a6b6c6d6e6f707172737475767761…
+        [Length: 32]
+
+No.     Time           Source                Destination           Protocol Length Info
+    113 28.158979      39.156.70.46          10.169.195.71         ICMP     74     Echo (ping) reply    id=0x0001, seq=2/512, ttl=52 (request in 112)
+
+Frame 113: 74 bytes on wire (592 bits), 74 bytes captured (592 bits) on interface 0
+    Interface id: 0 (\Device\NPF_{519F1273-FECC-4508-8BED-C2F524D2BCA3})
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Jun 13, 2026 09:38:39.681069000 中国标准时间
+    [Time shift for this packet: 0.000000000 seconds]
+    Epoch Time: 1781314719.681069000 seconds
+    [Time delta from previous captured frame: 0.108440000 seconds]
+    [Time delta from previous displayed frame: 0.108440000 seconds]
+    [Time since reference or first frame: 28.158979000 seconds]
+    Frame Number: 113
+    Frame Length: 74 bytes (592 bits)
+    Capture Length: 74 bytes (592 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:icmp:data]
+    [Coloring Rule Name: ICMP]
+    [Coloring Rule String: icmp || icmpv6]
+Ethernet II, Src: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f), Dst: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Destination: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Source: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Type: IPv4 (0x0800)
+Internet Protocol Version 4, Src: 39.156.70.46, Dst: 10.169.195.71
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+    Total Length: 60
+    Identification: 0x4429 (17449)
+    Flags: 0x0000
+    Time to live: 52
+    Protocol: ICMP (1)
+    Header checksum: 0x06de [validation disabled]
+    [Header checksum status: Unverified]
+    Source: 39.156.70.46
+    Destination: 10.169.195.71
+Internet Control Message Protocol
+    Type: 0 (Echo (ping) reply)
+    Code: 0
+    Checksum: 0x5559 [correct]
+    [Checksum Status: Good]
+    Identifier (BE): 1 (0x0001)
+    Identifier (LE): 256 (0x0100)
+    Sequence number (BE): 2 (0x0002)
+    Sequence number (LE): 512 (0x0200)
+    [Request frame: 112]
+    [Response time: 108.440 ms]
+    Data (32 bytes)
+
+0000  61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70   abcdefghijklmnop
+0010  71 72 73 74 75 76 77 61 62 63 64 65 66 67 68 69   qrstuvwabcdefghi
+        Data: 6162636465666768696a6b6c6d6e6f707172737475767761…
+        [Length: 32]
+
+No.     Time           Source                Destination           Protocol Length Info
+    140 29.062507      10.169.195.71         39.156.70.46          ICMP     74     Echo (ping) request  id=0x0001, seq=3/768, ttl=128 (reply in 145)
+
+Frame 140: 74 bytes on wire (592 bits), 74 bytes captured (592 bits) on interface 0
+    Interface id: 0 (\Device\NPF_{519F1273-FECC-4508-8BED-C2F524D2BCA3})
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Jun 13, 2026 09:38:40.584597000 中国标准时间
+    [Time shift for this packet: 0.000000000 seconds]
+    Epoch Time: 1781314720.584597000 seconds
+    [Time delta from previous captured frame: 0.083346000 seconds]
+    [Time delta from previous displayed frame: 0.903528000 seconds]
+    [Time since reference or first frame: 29.062507000 seconds]
+    Frame Number: 140
+    Frame Length: 74 bytes (592 bits)
+    Capture Length: 74 bytes (592 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:icmp:data]
+    [Coloring Rule Name: ICMP]
+    [Coloring Rule String: icmp || icmpv6]
+Ethernet II, Src: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9), Dst: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Destination: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Source: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Type: IPv4 (0x0800)
+Internet Protocol Version 4, Src: 10.169.195.71, Dst: 39.156.70.46
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+    Total Length: 60
+    Identification: 0x442a (17450)
+    Flags: 0x0000
+    Time to live: 128
+    Protocol: ICMP (1)
+    Header checksum: 0x0000 [validation disabled]
+    [Header checksum status: Unverified]
+    Source: 10.169.195.71
+    Destination: 39.156.70.46
+Internet Control Message Protocol
+    Type: 8 (Echo (ping) request)
+    Code: 0
+    Checksum: 0x4d58 [correct]
+    [Checksum Status: Good]
+    Identifier (BE): 1 (0x0001)
+    Identifier (LE): 256 (0x0100)
+    Sequence number (BE): 3 (0x0003)
+    Sequence number (LE): 768 (0x0300)
+    [Response frame: 145]
+    Data (32 bytes)
+
+0000  61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70   abcdefghijklmnop
+0010  71 72 73 74 75 76 77 61 62 63 64 65 66 67 68 69   qrstuvwabcdefghi
+        Data: 6162636465666768696a6b6c6d6e6f707172737475767761…
+        [Length: 32]
+
+No.     Time           Source                Destination           Protocol Length Info
+    145 29.183740      39.156.70.46          10.169.195.71         ICMP     74     Echo (ping) reply    id=0x0001, seq=3/768, ttl=52 (request in 140)
+
+Frame 145: 74 bytes on wire (592 bits), 74 bytes captured (592 bits) on interface 0
+    Interface id: 0 (\Device\NPF_{519F1273-FECC-4508-8BED-C2F524D2BCA3})
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Jun 13, 2026 09:38:40.705830000 中国标准时间
+    [Time shift for this packet: 0.000000000 seconds]
+    Epoch Time: 1781314720.705830000 seconds
+    [Time delta from previous captured frame: 0.103213000 seconds]
+    [Time delta from previous displayed frame: 0.121233000 seconds]
+    [Time since reference or first frame: 29.183740000 seconds]
+    Frame Number: 145
+    Frame Length: 74 bytes (592 bits)
+    Capture Length: 74 bytes (592 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:icmp:data]
+    [Coloring Rule Name: ICMP]
+    [Coloring Rule String: icmp || icmpv6]
+Ethernet II, Src: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f), Dst: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Destination: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Source: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Type: IPv4 (0x0800)
+Internet Protocol Version 4, Src: 39.156.70.46, Dst: 10.169.195.71
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+    Total Length: 60
+    Identification: 0x442a (17450)
+    Flags: 0x0000
+    Time to live: 52
+    Protocol: ICMP (1)
+    Header checksum: 0x06dd [validation disabled]
+    [Header checksum status: Unverified]
+    Source: 39.156.70.46
+    Destination: 10.169.195.71
+Internet Control Message Protocol
+    Type: 0 (Echo (ping) reply)
+    Code: 0
+    Checksum: 0x5558 [correct]
+    [Checksum Status: Good]
+    Identifier (BE): 1 (0x0001)
+    Identifier (LE): 256 (0x0100)
+    Sequence number (BE): 3 (0x0003)
+    Sequence number (LE): 768 (0x0300)
+    [Request frame: 140]
+    [Response time: 121.233 ms]
+    Data (32 bytes)
+
+0000  61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70   abcdefghijklmnop
+0010  71 72 73 74 75 76 77 61 62 63 64 65 66 67 68 69   qrstuvwabcdefghi
+        Data: 6162636465666768696a6b6c6d6e6f707172737475767761…
+        [Length: 32]
+
+No.     Time           Source                Destination           Protocol Length Info
+    146 30.077418      10.169.195.71         39.156.70.46          ICMP     74     Echo (ping) request  id=0x0001, seq=4/1024, ttl=128 (reply in 147)
+
+Frame 146: 74 bytes on wire (592 bits), 74 bytes captured (592 bits) on interface 0
+    Interface id: 0 (\Device\NPF_{519F1273-FECC-4508-8BED-C2F524D2BCA3})
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Jun 13, 2026 09:38:41.599508000 中国标准时间
+    [Time shift for this packet: 0.000000000 seconds]
+    Epoch Time: 1781314721.599508000 seconds
+    [Time delta from previous captured frame: 0.893678000 seconds]
+    [Time delta from previous displayed frame: 0.893678000 seconds]
+    [Time since reference or first frame: 30.077418000 seconds]
+    Frame Number: 146
+    Frame Length: 74 bytes (592 bits)
+    Capture Length: 74 bytes (592 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:icmp:data]
+    [Coloring Rule Name: ICMP]
+    [Coloring Rule String: icmp || icmpv6]
+Ethernet II, Src: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9), Dst: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Destination: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Source: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Type: IPv4 (0x0800)
+Internet Protocol Version 4, Src: 10.169.195.71, Dst: 39.156.70.46
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+    Total Length: 60
+    Identification: 0x442b (17451)
+    Flags: 0x0000
+    Time to live: 128
+    Protocol: ICMP (1)
+    Header checksum: 0x0000 [validation disabled]
+    [Header checksum status: Unverified]
+    Source: 10.169.195.71
+    Destination: 39.156.70.46
+Internet Control Message Protocol
+    Type: 8 (Echo (ping) request)
+    Code: 0
+    Checksum: 0x4d57 [correct]
+    [Checksum Status: Good]
+    Identifier (BE): 1 (0x0001)
+    Identifier (LE): 256 (0x0100)
+    Sequence number (BE): 4 (0x0004)
+    Sequence number (LE): 1024 (0x0400)
+    [Response frame: 147]
+    Data (32 bytes)
+
+0000  61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70   abcdefghijklmnop
+0010  71 72 73 74 75 76 77 61 62 63 64 65 66 67 68 69   qrstuvwabcdefghi
+        Data: 6162636465666768696a6b6c6d6e6f707172737475767761…
+        [Length: 32]
+
+No.     Time           Source                Destination           Protocol Length Info
+    147 30.207282      39.156.70.46          10.169.195.71         ICMP     74     Echo (ping) reply    id=0x0001, seq=4/1024, ttl=52 (request in 146)
+
+Frame 147: 74 bytes on wire (592 bits), 74 bytes captured (592 bits) on interface 0
+    Interface id: 0 (\Device\NPF_{519F1273-FECC-4508-8BED-C2F524D2BCA3})
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Jun 13, 2026 09:38:41.729372000 中国标准时间
+    [Time shift for this packet: 0.000000000 seconds]
+    Epoch Time: 1781314721.729372000 seconds
+    [Time delta from previous captured frame: 0.129864000 seconds]
+    [Time delta from previous displayed frame: 0.129864000 seconds]
+    [Time since reference or first frame: 30.207282000 seconds]
+    Frame Number: 147
+    Frame Length: 74 bytes (592 bits)
+    Capture Length: 74 bytes (592 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:icmp:data]
+    [Coloring Rule Name: ICMP]
+    [Coloring Rule String: icmp || icmpv6]
+Ethernet II, Src: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f), Dst: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Destination: dc:45:46:f0:07:e9 (dc:45:46:f0:07:e9)
+    Source: ae:3b:37:91:0b:1f (ae:3b:37:91:0b:1f)
+    Type: IPv4 (0x0800)
+Internet Protocol Version 4, Src: 39.156.70.46, Dst: 10.169.195.71
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+    Total Length: 60
+    Identification: 0x442b (17451)
+    Flags: 0x0000
+    Time to live: 52
+    Protocol: ICMP (1)
+    Header checksum: 0x06dc [validation disabled]
+    [Header checksum status: Unverified]
+    Source: 39.156.70.46
+    Destination: 10.169.195.71
+Internet Control Message Protocol
+    Type: 0 (Echo (ping) reply)
+    Code: 0
+    Checksum: 0x5557 [correct]
+    [Checksum Status: Good]
+    Identifier (BE): 1 (0x0001)
+    Identifier (LE): 256 (0x0100)
+    Sequence number (BE): 4 (0x0004)
+    Sequence number (LE): 1024 (0x0400)
+    [Request frame: 146]
+    [Response time: 129.864 ms]
+    Data (32 bytes)
+
+0000  61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70   abcdefghijklmnop
+0010  71 72 73 74 75 76 77 61 62 63 64 65 66 67 68 69   qrstuvwabcdefghi
+        Data: 6162636465666768696a6b6c6d6e6f707172737475767761…
+        [Length: 32]

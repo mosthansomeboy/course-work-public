@@ -1,0 +1,49 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+
+  <!-- 标题区 -->
+  <view class="header">
+    <view class="title">猜数字</view>
+    <view class="subtitle">随机生成一个 1~10 的数字，看看你几次能猜中</view>
+  </view>
+
+  <!-- 主卡片 -->
+  <view class="card">
+    <!-- 输入区 -->
+    <view class="input-row">
+      <input
+        class="guess-input"
+        type="number"
+        maxlength="2"
+        placeholder="输入 1~10 的数字"
+        placeholder-class="input-placeholder"
+        value="{{inputValue}}"
+        disabled="{{gameOver}}"
+        bindinput="onInput"
+      />
+      <button class="guess-btn" size="mini" disabled="{{gameOver}}" bindtap="submitGuess">猜一猜</button>
+    </view>
+
+    <!-- 提示消息 -->
+    <view class="message message-{{messageType}}" wx:if="{{message}}">{{message}}</view>
+
+    <!-- 已猜次数 -->
+    <view class="counter">已猜 {{guessCount}} 次</view>
+
+    <!-- 重新开始 -->
+    <button class="restart-btn" bindtap="restart">重新开始</button>
+  </view>
+
+  <!-- 猜测记录 -->
+  <view class="history-card" wx:if="{{history.length > 0}}">
+    <view class="history-title">猜测记录</view>
+    <view class="history-list">
+      <view class="history-item {{item.isCorrect ? 'item-correct' : ''}}"
+            wx:for="{{history}}" wx:key="index">
+        <text class="history-value">{{item.value}}</text>
+        <text class="history-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+</view>

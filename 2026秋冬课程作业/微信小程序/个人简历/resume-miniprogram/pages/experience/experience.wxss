@@ -1,0 +1,424 @@
+/* pages/experience/experience.wxss */
+.head {
+  padding: 20rpx 4rpx 8rpx;
+}
+
+.head-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #0b1b34;
+  letter-spacing: 2rpx;
+}
+
+.head-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  color: #a8b2c4;
+  letter-spacing: 2rpx;
+}
+
+/* ---------------- 选项卡 ---------------- */
+.tabs {
+  display: flex;
+  margin: 24rpx 0 26rpx;
+  padding: 8rpx;
+  border-radius: 22rpx;
+  background: #ffffff;
+  box-shadow: 0 12rpx 32rpx rgba(16, 32, 64, 0.06);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 0 8rpx;
+  border-radius: 16rpx;
+  transition: background 0.2s;
+}
+
+.tab--on {
+  background: linear-gradient(120deg, rgba(15, 158, 138, 0.1), rgba(47, 107, 255, 0.08));
+}
+
+.tab-text {
+  font-size: 26rpx;
+  color: #7b879b;
+}
+
+.tab--on .tab-text {
+  font-weight: 600;
+  color: #0b1b34;
+}
+
+.tab-bar {
+  width: 28rpx;
+  height: 6rpx;
+  margin-top: 8rpx;
+  border-radius: 3rpx;
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.tab--on .tab-bar {
+  width: 44rpx;
+  background: linear-gradient(90deg, #33d6c0, #0f9e8a);
+}
+
+/* ---------------- 组织信息 ---------------- */
+.card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  box-shadow: 0 16rpx 44rpx rgba(16, 32, 64, 0.07);
+}
+
+.org-row {
+  display: flex;
+  align-items: center;
+}
+
+.org-logo {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.org-logo--blue {
+  background: linear-gradient(140deg, #4b7dff, #1a3f9e);
+}
+
+.org-logo--teal {
+  background: linear-gradient(140deg, #33d6c0, #0a7a6c);
+}
+
+.org-logo--indigo {
+  background: linear-gradient(140deg, #8a7bff, #4032b5);
+}
+
+.org-main {
+  flex: 1;
+  margin-left: 22rpx;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.org-name {
+  font-size: 31rpx;
+  font-weight: 600;
+  color: #14213a;
+  line-height: 1.35;
+  word-break: break-all;
+}
+
+.org-sub {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #0f9e8a;
+}
+
+.org-period {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  font-size: 19rpx;
+  color: #a8b2c4;
+  white-space: nowrap;
+}
+
+.org-period--block {
+  margin-left: 0;
+  margin-top: 6rpx;
+  font-size: 19rpx;
+}
+
+/* ---------------- 排名 ---------------- */
+.rank {
+  margin-top: 26rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: #f7fafe;
+}
+
+.rank-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.rank-k {
+  font-size: 22rpx;
+  color: #8a94a6;
+}
+
+.rank-v {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #0f9e8a;
+}
+
+.rank-tip {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 19rpx;
+  color: #a8b2c4;
+}
+
+.divider {
+  height: 1rpx;
+  margin: 30rpx 0 24rpx;
+  background: #eef2f8;
+}
+
+.block-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #16233a;
+  letter-spacing: 1rpx;
+}
+
+.block-label::before {
+  content: '';
+  width: 6rpx;
+  height: 22rpx;
+  margin-right: 12rpx;
+  border-radius: 3rpx;
+  background: linear-gradient(180deg, #33d6c0, #0f9e8a);
+}
+
+.tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tag-wrap--top {
+  margin-top: 22rpx;
+}
+
+/* ---------------- 条目模板 ---------------- */
+.bullet {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18rpx;
+}
+
+.bullet-idx {
+  flex-shrink: 0;
+  width: 36rpx;
+  height: 36rpx;
+  margin-top: 2rpx;
+  margin-right: 14rpx;
+  border-radius: 50%;
+  line-height: 36rpx;
+  text-align: center;
+  font-size: 19rpx;
+  color: #8a94a6;
+  background: #eff3fa;
+}
+
+.bullet-text {
+  flex: 1;
+  font-size: 23rpx;
+  line-height: 1.72;
+  color: #5a6b85;
+}
+
+/* ---------------- 实习产出条 ---------------- */
+.hl-strip {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(120deg, rgba(15, 158, 138, 0.09), rgba(47, 107, 255, 0.07));
+  border-left: 6rpx solid #0f9e8a;
+}
+
+.hl-strip-k {
+  font-size: 19rpx;
+  color: #8a94a6;
+  letter-spacing: 1rpx;
+}
+
+.hl-strip-v {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #123253;
+}
+
+/* ---------------- 证书 ---------------- */
+.cert-card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 12rpx 32rpx rgba(16, 32, 64, 0.06);
+}
+
+.cert-hover {
+  transform: scale(0.99);
+  opacity: 0.9;
+}
+
+.cert-mark {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 158, 138, 0.1);
+  flex-shrink: 0;
+}
+
+.cert-main {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cert-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #14213a;
+}
+
+.cert-desc {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #8a94a6;
+  line-height: 1.5;
+}
+
+.cert-code {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 10rpx;
+  font-size: 19rpx;
+  color: #2f6bff;
+  background: rgba(47, 107, 255, 0.08);
+}
+
+.cert-tip {
+  margin-top: 10rpx;
+  text-align: center;
+  font-size: 19rpx;
+  color: #b3bccc;
+}
+
+/* ---------------- 工具横向滚动 ---------------- */
+.tool-block {
+  margin-top: 28rpx;
+}
+
+.tool-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.tool-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #16233a;
+}
+
+.tool-hint {
+  font-size: 19rpx;
+  color: #b3bccc;
+}
+
+.tool-scroll {
+  display: flex;
+  white-space: nowrap;
+}
+
+.tool-card {
+  display: inline-flex;
+  flex-direction: column;
+  width: 220rpx;
+  margin-right: 18rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(160deg, #ffffff, #f4f8ff);
+  box-shadow: 0 12rpx 28rpx rgba(16, 32, 64, 0.06);
+}
+
+.tool-name {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #14213a;
+}
+
+.tool-desc {
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  color: #8a94a6;
+  white-space: normal;
+}
+
+/* ---------------- 底部条 ---------------- */
+.bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32rpx;
+  padding: 28rpx;
+  border-radius: 26rpx;
+  background: linear-gradient(130deg, #0a1830, #123253 60%, #0c5c5a);
+  box-shadow: 0 18rpx 40rpx rgba(10, 24, 48, 0.28);
+}
+
+.bottom-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.bottom-k {
+  font-size: 19rpx;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1rpx;
+}
+
+.bottom-v {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+.bottom-btn {
+  flex-shrink: 0;
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 30rpx;
+  margin: 0;
+  border-radius: 32rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #062b2a;
+  background: #33d6c0;
+}
+
+.bottom-btn::after {
+  border: none;
+}

@@ -1,0 +1,426 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: 32rpx 48rpx 56rpx;
+  background: #0b0c10;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部光斑，纯装饰 */
+.aura {
+  position: absolute;
+  top: -200rpx;
+  left: 50%;
+  width: 620rpx;
+  height: 620rpx;
+  margin-left: -310rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 92, 255, 0.32) 0%, rgba(11, 12, 16, 0) 68%);
+  pointer-events: none;
+}
+
+/* ---------- 标题 ---------- */
+.header {
+  position: relative;
+  padding-top: 8rpx;
+}
+
+.header-kicker {
+  display: block;
+  font-size: 20rpx;
+  letter-spacing: 6rpx;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.header-title {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  color: #ffffff;
+}
+
+/* ---------- 唱片 ---------- */
+.stage {
+  position: relative;
+  margin: 56rpx auto 0;
+  width: 460rpx;
+  height: 460rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.disc {
+  position: relative;
+  width: 420rpx;
+  height: 420rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 0 6rpx rgba(255, 255, 255, 0.06),
+    0 36rpx 90rpx rgba(0, 0, 0, 0.6),
+    inset 0 0 80rpx rgba(255, 255, 255, 0.16);
+  animation: disc-spin 18s linear infinite;
+  animation-play-state: paused;
+}
+
+.disc.playing {
+  animation-play-state: running;
+}
+
+/* 唱片刻度环 */
+.disc::before {
+  content: '';
+  position: absolute;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  border: 1rpx solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 0 24rpx rgba(255, 255, 255, 0.06);
+}
+
+.disc-hole {
+  position: relative;
+  z-index: 1;
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  background: rgba(10, 10, 16, 0.78);
+  border: 2rpx solid rgba(255, 255, 255, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+@keyframes disc-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 歌曲信息 ---------- */
+.meta {
+  position: relative;
+  margin-top: 52rpx;
+  text-align: center;
+}
+
+.song-title {
+  display: block;
+  font-size: 46rpx;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 1rpx;
+  word-break: break-all;
+}
+
+.song-artist {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+/* ---------- 进度条 ---------- */
+.progress-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 44rpx;
+}
+
+.time {
+  width: 84rpx;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.time.right {
+  text-align: right;
+}
+
+.slider {
+  flex: 1;
+  margin: 0 14rpx;
+}
+
+/* ---------- 控制区 ---------- */
+.controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 52rpx;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 22rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1rpx solid rgba(255, 255, 255, 0.09);
+}
+
+.pill text {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.pill-count {
+  margin-left: 8rpx;
+  padding: 0 10rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 18rpx !important;
+}
+
+.skip-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skip-bar {
+  width: 6rpx;
+  height: 30rpx;
+  border-radius: 4rpx;
+  background: rgba(255, 255, 255, 0.85);
+  margin: 0 7rpx;
+}
+
+.tri-tri {
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.tri-right {
+  border-width: 15rpx 0 15rpx 24rpx;
+  border-color: transparent transparent transparent rgba(255, 255, 255, 0.85);
+  margin-right: 7rpx;
+}
+
+.tri-left {
+  border-width: 15rpx 24rpx 15rpx 0;
+  border-color: transparent rgba(255, 255, 255, 0.85) transparent transparent;
+  margin-left: 7rpx;
+}
+
+.play-btn {
+  width: 138rpx;
+  height: 138rpx;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ffffff 0%, #d5d9e6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 44rpx rgba(255, 255, 255, 0.18);
+}
+
+.play-icon {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 24rpx 0 24rpx 38rpx;
+  border-color: transparent transparent transparent #0b0c10;
+  margin-left: 8rpx;
+}
+
+.pause-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pause-bar {
+  width: 11rpx;
+  height: 44rpx;
+  border-radius: 6rpx;
+  background: #0b0c10;
+  margin: 0 6rpx;
+}
+
+/* ---------- 辅助操作 ---------- */
+.quick {
+  position: relative;
+  margin-top: 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.import-btn {
+  padding: 18rpx 36rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.14);
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.loading-tip {
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- 歌单面板 ---------- */
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.62);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.mask.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 21;
+  padding: 14rpx 32rpx calc(28rpx + env(safe-area-inset-bottom));
+  background: #15161d;
+  border-radius: 32rpx 32rpx 0 0;
+  box-shadow: 0 -20rpx 60rpx rgba(0, 0, 0, 0.5);
+  transform: translateY(100%);
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet.show {
+  transform: translateY(0);
+}
+
+.sheet-handle {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 6rpx auto 18rpx;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 8rpx 18rpx;
+}
+
+.sheet-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.sheet-count {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.sheet-list {
+  height: 48vh;
+}
+
+.song-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.song-item.active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.song-cover {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.song-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.song-name {
+  display: block;
+  font-size: 26rpx;
+  color: #ffffff;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.song-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.song-flag {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 18rpx;
+  color: #0b0c10;
+  background: #e9ecf5;
+}
+
+.empty {
+  padding: 80rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.sheet-foot {
+  padding-top: 20rpx;
+}
+
+.sheet-import {
+  padding: 20rpx 0;
+  text-align: center;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}

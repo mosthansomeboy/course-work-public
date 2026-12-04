@@ -1,0 +1,115 @@
+<view class="page">
+  <view class="aura"></view>
+
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="header-kicker">NOW PLAYING</text>
+    <text class="header-title">正在播放</text>
+  </view>
+
+  <!-- 唱片 -->
+  <view class="stage">
+    <view
+      class="disc {{isPlaying ? 'playing' : ''}}"
+      style="background: linear-gradient(150deg, {{current.color[0] || '#5f7cff'}}, {{current.color[1] || '#9b6cff'}});"
+    >
+      <view class="disc-hole">{{current.letter || '♪'}}</view>
+    </view>
+  </view>
+
+  <!-- 歌曲信息 -->
+  <view class="meta">
+    <text class="song-title">{{current.title || '暂无歌曲'}}</text>
+    <text class="song-artist">{{current.artist || '导入本地音乐即可开始'}}</text>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-row">
+    <text class="time">{{currentTime}}</text>
+    <slider
+      class="slider"
+      min="0"
+      max="100"
+      step="{{0.1}}"
+      value="{{progress}}"
+      block-size="14"
+      activeColor="#ffffff"
+      backgroundColor="rgba(255,255,255,0.18)"
+      bindchanging="onSeekChanging"
+      bindchange="onSeekChange"
+    />
+    <text class="time right">{{duration}}</text>
+  </view>
+
+  <!-- 控制区 -->
+  <view class="controls">
+    <view class="pill mode" bindtap="onSwitchMode">
+      <text>{{modeText}}</text>
+    </view>
+
+    <view class="skip-icon" bindtap="onPrev">
+      <view class="skip-bar"></view>
+      <view class="tri-tri tri-left"></view>
+    </view>
+
+    <view class="play-btn" bindtap="togglePlay">
+      <view wx:if="{{isPlaying}}" class="pause-icon">
+        <view class="pause-bar"></view>
+        <view class="pause-bar"></view>
+      </view>
+      <view wx:else class="play-icon"></view>
+    </view>
+
+    <view class="skip-icon" bindtap="onNext">
+      <view class="tri-tri tri-right"></view>
+      <view class="skip-bar"></view>
+    </view>
+
+    <view class="pill list" bindtap="onToggleList">
+      <text>歌单</text>
+      <text class="pill-count">{{songs.length}}</text>
+    </view>
+  </view>
+
+  <!-- 辅助操作 -->
+  <view class="quick">
+    <view class="import-btn" bindtap="onImportLocal">＋ 导入本地音乐</view>
+    <text wx:if="{{loading}}" class="loading-tip">音频加载中…</text>
+  </view>
+
+  <!-- 歌单面板 -->
+  <view class="mask {{showList ? 'visible' : ''}}" bindtap="onCloseList"></view>
+  <view class="sheet {{showList ? 'show' : ''}}" catchtap="noop">
+    <view class="sheet-handle"></view>
+    <view class="sheet-head">
+      <text class="sheet-title">播放列表</text>
+      <text class="sheet-count">共 {{songs.length}} 首</text>
+    </view>
+
+    <scroll-view class="sheet-list" scroll-y>
+      <view
+        wx:for="{{songs}}"
+        wx:key="id"
+        class="song-item {{index === currentIndex ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onSelectSong"
+      >
+        <view
+          class="song-cover"
+          style="background: linear-gradient(150deg, {{item.color[0]}}, {{item.color[1]}});"
+        >{{item.letter}}</view>
+        <view class="song-info">
+          <text class="song-name">{{item.title}}</text>
+          <text class="song-sub">{{item.artist}}</text>
+        </view>
+        <text wx:if="{{index === currentIndex}}" class="song-flag">{{isPlaying ? '播放中' : '已暂停'}}</text>
+      </view>
+
+      <view wx:if="{{!songs.length}}" class="empty">暂无歌曲</view>
+    </scroll-view>
+
+    <view class="sheet-foot">
+      <view class="sheet-import" bindtap="onImportLocal">＋ 导入本地音乐</view>
+    </view>
+  </view>
+</view>

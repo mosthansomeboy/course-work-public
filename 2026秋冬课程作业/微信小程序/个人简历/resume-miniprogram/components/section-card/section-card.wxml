@@ -1,0 +1,12 @@
+<view class="sc">
+  <view class="sc-hd">
+    <text class="sc-title">{{title}}</text>
+    <view wx:if="{{extra}}" class="sc-extra" bindtap="handleExtraTap">
+      <text>{{extra}}</text>
+      <text class="sc-arrow">›</text>
+    </view>
+  </view>
+  <view class="sc-body {{flush ? 'sc-body--flush' : ''}}">
+    <slot></slot>
+  </view>
+</view>

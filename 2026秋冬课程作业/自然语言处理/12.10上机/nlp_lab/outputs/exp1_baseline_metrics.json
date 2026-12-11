@@ -1,0 +1,20 @@
+{
+  "model": "TF-IDF(word 1-2gram) + LogisticRegression(C=5.0)",
+  "train_size": 8249,
+  "test_size": 1178,
+  "n_features": 37316,
+  "test_acc": 0.9235993208828522,
+  "test_f1_macro": 0.9235957971202491,
+  "test_f1_weighted": 0.9236054874674081,
+  "confusion_matrix": [
+    [
+      540,
+      38
+    ],
+    [
+      52,
+      548
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n          负面     0.9122    0.9343    0.9231       578\n          正面     0.9352    0.9133    0.9241       600\n\n    accuracy                         0.9236      1178\n   macro avg     0.9237    0.9238    0.9236      1178\nweighted avg     0.9239    0.9236    0.9236      1178\n"
+}

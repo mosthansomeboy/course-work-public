@@ -1,0 +1,431 @@
+/* ============================================================
+ * 播放页：播放器 / 控制条 / 影片信息 / 选集 / 简介 / 推荐
+ * ============================================================ */
+
+/* ---------- 播放器 ---------- */
+.player {
+  position: relative;
+  width: 100%;
+  height: 422rpx;
+  background: #000000;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.center-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.center-btn {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 18, 24, 0.55);
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+}
+
+.center-tri {
+  width: 0;
+  height: 0;
+  margin-left: 10rpx;
+  border-top: 22rpx solid transparent;
+  border-bottom: 22rpx solid transparent;
+  border-left: 34rpx solid #FFFFFF;
+}
+
+.corner-tip {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 控制条 ---------- */
+.ctrl {
+  padding: 18rpx 24rpx 6rpx;
+  background: rgba(18, 21, 27, 0.9);
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.05);
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+}
+
+.time {
+  width: 92rpx;
+  font-size: 22rpx;
+  color: #8C93A1;
+  text-align: center;
+}
+
+.slider {
+  flex: 1;
+  margin: 0 6rpx;
+}
+
+.btn-row {
+  display: flex;
+  align-items: center;
+  margin-top: 6rpx;
+}
+
+.ctrl-btn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctrl-text {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #8C93A1;
+}
+
+.ctrl-value {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #F2F4F8;
+}
+
+.ctrl-sub {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #8C93A1;
+}
+
+/* 播放 / 暂停图标 */
+.icon-play {
+  width: 0;
+  height: 0;
+  border-top: 13rpx solid transparent;
+  border-bottom: 13rpx solid transparent;
+  border-left: 20rpx solid #F2F4F8;
+}
+
+.icon-pause {
+  display: flex;
+  align-items: center;
+  height: 26rpx;
+}
+
+.pause-bar {
+  width: 6rpx;
+  height: 26rpx;
+  margin: 0 3rpx;
+  border-radius: 2rpx;
+  background: #F2F4F8;
+}
+
+/* 全屏图标 */
+.icon-full {
+  position: relative;
+  width: 28rpx;
+  height: 26rpx;
+}
+
+.corner {
+  position: absolute;
+  width: 9rpx;
+  height: 9rpx;
+  border-color: #F2F4F8;
+  border-style: solid;
+  border-width: 0;
+}
+
+.corner.tl {
+  left: 0;
+  top: 0;
+  border-left-width: 3rpx;
+  border-top-width: 3rpx;
+}
+
+.corner.tr {
+  right: 0;
+  top: 0;
+  border-right-width: 3rpx;
+  border-top-width: 3rpx;
+}
+
+.corner.bl {
+  left: 0;
+  bottom: 0;
+  border-left-width: 3rpx;
+  border-bottom-width: 3rpx;
+}
+
+.corner.br {
+  right: 0;
+  bottom: 0;
+  border-right-width: 3rpx;
+  border-bottom-width: 3rpx;
+}
+
+/* ---------- 影片信息 ---------- */
+.info {
+  padding: 28rpx 24rpx 8rpx;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  color: #F2F4F8;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #8C93A1;
+}
+
+.dot {
+  margin: 0 10rpx;
+  color: #4A505C;
+}
+
+.tag-row {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.tag {
+  padding: 4rpx 14rpx;
+  margin-right: 12rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #B8A7FF;
+  background: rgba(123, 97, 255, 0.14);
+  border: 1rpx solid rgba(123, 97, 255, 0.28);
+}
+
+.score {
+  margin-left: auto;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #FFC24B;
+}
+
+/* 点赞 / 收藏 / 分享 */
+.stat-row {
+  display: flex;
+  align-items: center;
+  margin-top: 26rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.06);
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 76rpx;
+}
+
+.stat-icon {
+  font-size: 34rpx;
+  line-height: 1;
+  color: #8C93A1;
+}
+
+.stat-label {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8C93A1;
+}
+
+.stat-active .stat-icon,
+.stat-active .stat-label {
+  color: #FF5C7A;
+}
+
+.stat-share {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  line-height: normal;
+  border-radius: 0;
+}
+
+.stat-share::after {
+  border: none;
+}
+
+/* ---------- 选集 ---------- */
+.ep-scroll {
+  white-space: nowrap;
+}
+
+.ep {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 132rpx;
+  height: 108rpx;
+  margin-right: 16rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 255, 255, 0.07);
+}
+
+.ep-num {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #D8DCE4;
+}
+
+.ep-name {
+  margin-top: 6rpx;
+  max-width: 112rpx;
+  font-size: 20rpx;
+  color: #7C828F;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ep-active {
+  background: linear-gradient(135deg, rgba(123, 97, 255, 0.9), rgba(53, 200, 255, 0.85));
+  border-color: transparent;
+}
+
+.ep-active .ep-num {
+  color: #FFFFFF;
+}
+
+.ep-active .ep-name {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- 简介 ---------- */
+.desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 26rpx;
+  line-height: 1.75;
+  color: #A8AEBA;
+}
+
+.desc-open {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.desc-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18rpx;
+  font-size: 22rpx;
+  color: #7B61FF;
+}
+
+.arrow {
+  width: 10rpx;
+  height: 10rpx;
+  margin-left: 10rpx;
+  border-right: 2rpx solid #7B61FF;
+  border-bottom: 2rpx solid #7B61FF;
+  transform: rotate(45deg);
+}
+
+.arrow-up {
+  transform: rotate(-135deg);
+}
+
+/* ---------- 相关推荐 ---------- */
+.rel-item {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+}
+
+.rel-cover {
+  width: 200rpx;
+  height: 112rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+  background: #1B1F27;
+}
+
+.rel-info {
+  flex: 1;
+  margin-left: 20rpx;
+  overflow: hidden;
+}
+
+.rel-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #E6E9EF;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rel-meta {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #7C828F;
+}
+
+.rel-play {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(123, 97, 255, 0.16);
+  flex-shrink: 0;
+}
+
+.rel-tri {
+  width: 0;
+  height: 0;
+  margin-left: 4rpx;
+  border-top: 9rpx solid transparent;
+  border-bottom: 9rpx solid transparent;
+  border-left: 14rpx solid #B8A7FF;
+}
+
+/* ---------- 页脚 ---------- */
+.footer-tip {
+  padding: 16rpx 0 40rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #4A505C;
+}

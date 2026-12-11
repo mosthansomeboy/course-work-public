@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/camera/camera",
+    "pages/album/album"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "backgroundColor": "#0e1116",
+    "navigationBarBackgroundColor": "#0e1116",
+    "navigationBarTitleText": "随手拍",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#6b7280",
+    "selectedColor": "#ffb020",
+    "backgroundColor": "#151a21",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/camera/camera",
+        "text": "拍照"
+      },
+      {
+        "pagePath": "pages/album/album",
+        "text": "照片墙"
+      }
+    ]
+  },
+  "permission": {
+    "scope.camera": {
+      "desc": "用于调用摄像头拍摄照片"
+    }
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

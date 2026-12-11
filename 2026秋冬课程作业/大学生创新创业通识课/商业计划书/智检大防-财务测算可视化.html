@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智检大防-商业模式与财务测算</title>
+<script src="https://cdn.jsdelivr.net/npm/***@example.com/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f4f4f4; color: #252525; padding: 24px; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 22px; color: #1A2B4A; margin-bottom: 4px; }
+  .sub { font-size: 13px; color: #767676; margin-bottom: 16px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px 16px; }
+  .card .k { font-size: 12px; color: #767676; margin-bottom: 6px; }
+  .card .v { font-size: 22px; font-weight: 700; color: #1A2B4A; }
+  .card .v em { font-style: normal; font-size: 13px; font-weight: 400; color: #767676; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chart-box { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 12px 4px; }
+  .chart-box h3 { font-size: 14px; color: #1A2B4A; padding: 4px 8px 0; }
+  .chart-box .note { font-size: 11px; color: #767676; padding: 0 8px 8px; }
+  .chart { width: 100%; height: 300px; }
+  .full { grid-column: 1 / -1; }
+  .table-wrap { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; margin-top: 16px; padding: 16px; }
+  .table-wrap h3 { font-size: 14px; color: #1A2B4A; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #E8EBF0; color: #1A2B4A; font-weight: 700; }
+  th, td { border: 1px solid #d9d9d9; padding: 7px 10px; text-align: center; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { background: #F4F6F9; font-weight: 700; }
+  .foot { font-size: 12px; color: #767676; margin-top: 14px; line-height: 1.7; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>智检大防 · 商业模式与财务测算</h1>
+  <p class="sub">大模型提示注入与越狱攻击前置检测网关｜商业计划书第三部分｜单位：万元（除特别注明外）</p>
+
+  <div class="cards">
+    <div class="card"><div class="k">一次性启动投入</div><div class="v">80<em> 万元</em></div></div>
+    <div class="card"><div class="k">首年总投入</div><div class="v">310<em> 万元</em></div></div>
+    <div class="card"><div class="k">第3年营收</div><div class="v">496.6<em> 万元</em></div></div>
+    <div class="card"><div class="k">综合毛利率</div><div class="v">≈75<em>%</em></div></div>
+    <div class="card"><div class="k">保本营收（第3年口径）</div><div class="v">480<em> 万元</em></div></div>
+    <div class="card"><div class="k">投资回收期</div><div class="v">≈4.5<em> 年</em></div></div>
+  </div>
+
+  <div class="grid">
+    <div class="chart-box full">
+      <h3>三年营收与净利润（第 1-3 年）</h3>
+      <div class="note">柱为营业收入，线为净利润；第 3 年净利润转正 +12.7 万元</div>
+      <div id="c1" class="chart"></div>
+    </div>
+    <div class="chart-box">
+      <h3>第 3 年收入结构</h3>
+      <div class="note">私有化 License 200.0 + SaaS 179.1 + 维保 67.5 + 增值 50.0</div>
+      <div id="c2" class="chart"></div>
+    </div>
+    <div class="chart-box">
+      <h3>第 3 年成本结构</h3>
+      <div class="note">研发 220.0、营业成本 123.9、销售 80.0、管理 60.0</div>
+      <div id="c3" class="chart"></div>
+    </div>
+    <div class="chart-box full">
+      <h3>累计净利润与回本曲线（第 1-5 年）</h3>
+      <div class="note">第 4、5 年为测算延伸；累计净现金流于第 5 年回正（+111.4 万元）</div>
+      <div id="c4" class="chart"></div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <h3>三年利润测算（万元）</h3>
+    <table>
+      <thead><tr><th>项目</th><th>第 1 年</th><th>第 2 年</th><th>第 3 年</th></tr></thead>
+      <tbody>
+        <tr><td>营业收入</td><td class="num">115.1</td><td class="num">283.4</td><td class="num">496.6</td></tr>
+        <tr><td>营业成本</td><td class="num">28.8</td><td class="num">70.9</td><td class="num">123.9</td></tr>
+        <tr><td>毛利</td><td class="num">86.3</td><td class="num">212.4</td><td class="num">372.7</td></tr>
+        <tr><td>毛利率</td><td class="num">75.0%</td><td class="num">75.0%</td><td class="num">75.1%</td></tr>
+        <tr><td>期间费用</td><td class="num">230.0</td><td class="num">330.0</td><td class="num">360.0</td></tr>
+        <tr class="total"><td>净利润</td><td class="num">-223.7</td><td class="num">-117.6</td><td class="num">+12.7</td></tr>
+      </tbody>
+    </table>
+    <div class="foot">数据口径：全部数字为团队基于定价体系（SaaS 订阅 2.98-9.98 万元/年、私有化 License 25-80 万元/套、维保授权费 15%/年）与客户增长假设（SaaS 6/20/45 家、私有化新增 3/6/8 套）的测算值，非审计数据。第 4、5 年营收 850/1100 万元、净利 +180/+260 万元为测算延伸。</div>
+  </div>
+</div>
+
+<script>
+var C = { dark: '#1A2B4A', mid: '#52647D', light: '#8D9AAB', pale: '#C9D0D9', warm: '#B84C3A', amber: '#C8861A' };
+var tooltipAxis = { trigger: 'axis', triggerOn: 'mousemove|click', renderMode: 'richText', confine: true };
+var tooltipItem = { trigger: 'item', triggerOn: 'mousemove|click', renderMode: 'richText', confine: true };
+
+var c1 = echarts.init(document.getElementById('c1'));
+c1.setOption({
+  tooltip: Object.assign({}, tooltipAxis, { axisPointer: { type: 'cross' } }),
+  legend: { data: ['营业收入', '净利润'], top: 8 },
+  grid: { left: 16, right: 16, top: 44, bottom: 28, containLabel: true },
+  xAxis: { type: 'category', data: ['第 1 年', '第 2 年', '第 3 年'], axisLabel: { fontSize: 12 } },
+  yAxis: [
+    { type: 'value', name: '营业收入（万元）', nameTextStyle: { fontSize: 11 }, splitLine: { lineStyle: { color: '#D8D8D8' } }, axisLabel: { fontSize: 11 } },
+    { type: 'value', name: '净利润（万元）', nameTextStyle: { fontSize: 11 }, splitLine: { show: false }, axisLabel: { fontSize: 11 } }
+  ],
+  series: [
+    { name: '营业收入', type: 'bar', barWidth: 44, yAxisIndex: 0, data: [115.1, 283.4, 496.6],
+      label: { show: true, position: 'top', fontSize: 12, color: C.dark, formatter: '{c}' } },
+    { name: '净利润', type: 'line', yAxisIndex: 1, data: [-223.7, -117.6, 12.7],
+      symbolSize: 8, lineStyle: { width: 2 }, label: { show: true, position: 'bottom', fontSize: 11, color: C.warm, formatter: function (p) { return p.value; } },
+      markLine: { silent: true, symbol: 'none', data: [{ yAxis: 0 }], lineStyle: { color: '#767676', type: 'dashed' } } }
+  ]
+});
+
+var c2 = echarts.init(document.getElementById('c2'));
+c2.setOption({
+  tooltip: Object.assign({}, tooltipItem, { formatter: '{b}<br/>{c} 万元（{d}%）' }),
+  legend: { bottom: 4, itemWidth: 12, itemHeight: 10, textStyle: { fontSize: 11 } },
+  series: [{
+    type: 'pie', radius: ['42%', '66%'], center: ['50%', '46%'],
+    label: { fontSize: 12, formatter: '{b} {d}%' },
+    data: [
+      { name: '私有化 License', value: 200.0, itemStyle: { color: C.dark } },
+      { name: 'SaaS 订阅', value: 179.1, itemStyle: { color: C.mid } },
+      { name: '年度维保', value: 67.5, itemStyle: { color: C.light } },
+      { name: '增值服务', value: 50.0, itemStyle: { color: C.amber } }
+    ]
+  }]
+});
+
+var c3 = echarts.init(document.getElementById('c3'));
+c3.setOption({
+  tooltip: Object.assign({}, tooltipItem, { formatter: '{b}<br/>{c} 万元（{d}%）' }),
+  legend: { bottom: 4, itemWidth: 12, itemHeight: 10, textStyle: { fontSize: 11 } },
+  series: [{
+    type: 'pie', radius: ['42%', '66%'], center: ['50%', '46%'],
+    label: { fontSize: 12, formatter: '{b} {d}%' },
+    data: [
+      { name: '研发费用', value: 220.0, itemStyle: { color: C.dark } },
+      { name: '营业成本', value: 123.9, itemStyle: { color: C.mid } },
+      { name: '销售费用', value: 80.0, itemStyle: { color: C.light } },
+      { name: '管理费用', value: 60.0, itemStyle: { color: C.pale } }
+    ]
+  }]
+});
+
+var c4 = echarts.init(document.getElementById('c4'));
+c4.setOption({
+  tooltip: Object.assign({}, tooltipAxis, { axisPointer: { type: 'cross' } }),
+  legend: { data: ['累计净利润'], top: 8 },
+  grid: { left: 16, right: 16, top: 44, bottom: 28, containLabel: true },
+  xAxis: { type: 'category', data: ['第 1 年', '第 2 年', '第 3 年', '第 4 年', '第 5 年'], axisLabel: { fontSize: 12 } },
+  yAxis: { type: 'value', name: '累计净利润（万元）', nameTextStyle: { fontSize: 11 }, splitLine: { lineStyle: { color: '#D8D8D8' } }, axisLabel: { fontSize: 11 } },
+  series: [{
+    name: '累计净利润', type: 'line', data: [-223.7, -341.3, -328.6, -148.6, 111.4],
+    symbolSize: 8, lineStyle: { width: 2 }, areaStyle: { opacity: 0.08 },
+    label: { show: true, position: 'top', fontSize: 11, color: C.dark, formatter: function (p) { return p.value; } },
+    markLine: { silent: true, symbol: 'none', data: [{ yAxis: 0 }], lineStyle: { color: '#767676', type: 'dashed' } },
+    markPoint: {
+      symbol: 'pin', symbolSize: 44, data: [{ coord: ['第 5 年', 111.4], value: '回正', label: { fontSize: 10, color: '#fff' } }],
+      itemStyle: { color: C.warm }
+    }
+  }]
+});
+
+window.addEventListener('resize', function () { c1.resize(); c2.resize(); c3.resize(); c4.resize(); });
+</script>
+</body>
+</html>

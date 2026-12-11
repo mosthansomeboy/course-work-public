@@ -1,0 +1,193 @@
+{
+  "n_records": 30169,
+  "head": [
+    {
+      "id": 1,
+      "age": 39,
+      "workclass": "Gov",
+      "education": "Bachelor",
+      "native-country": "North-America",
+      "income": "<=50K"
+    },
+    {
+      "id": 2,
+      "age": 50,
+      "workclass": "Self-emp",
+      "education": "Bachelor",
+      "native-country": "North-America",
+      "income": "<=50K"
+    },
+    {
+      "id": 3,
+      "age": 38,
+      "workclass": "Private",
+      "education": "HS",
+      "native-country": "North-America",
+      "income": "<=50K"
+    },
+    {
+      "id": 4,
+      "age": 53,
+      "workclass": "Private",
+      "education": "HS",
+      "native-country": "North-America",
+      "income": "<=50K"
+    },
+    {
+      "id": 5,
+      "age": 28,
+      "workclass": "Private",
+      "education": "Bachelor",
+      "native-country": "Cuba",
+      "income": "<=50K"
+    }
+  ],
+  "income_dist": {
+    "<=50K": 0.7511,
+    ">50K": 0.2489
+  },
+  "chk_min_group_lvl1": 1,
+  "k_table": [
+    {
+      "k": 2,
+      "levels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "glp_pct": 4.08,
+      "supp_rate_pct": 4.08,
+      "n_pub": 28937,
+      "n_groups": 1055,
+      "dm": 3845567,
+      "l2_ok": false,
+      "l2_viol_pct": 33.27,
+      "l3_viol_pct": 100.0,
+      "max_emd": 0.2517,
+      "homo_pct": 9.41,
+      "bg_group_pct": 43.32,
+      "bg_record_pct": 38.07
+    },
+    {
+      "k": 5,
+      "levels": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "glp_pct": 6.57,
+      "supp_rate_pct": 3.14,
+      "n_pub": 29221,
+      "n_groups": 196,
+      "dm": 34928293,
+      "l2_ok": false,
+      "l2_viol_pct": 26.53,
+      "l3_viol_pct": 100.0,
+      "max_emd": 0.2514,
+      "homo_pct": 2.82,
+      "bg_group_pct": 42.86,
+      "bg_record_pct": 41.58
+    },
+    {
+      "k": 10,
+      "levels": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "glp_pct": 7.95,
+      "supp_rate_pct": 4.52,
+      "n_pub": 28805,
+      "n_groups": 130,
+      "dm": 34925547,
+      "l2_ok": false,
+      "l2_viol_pct": 14.62,
+      "l3_viol_pct": 100.0,
+      "max_emd": 0.251,
+      "homo_pct": 2.16,
+      "bg_group_pct": 35.38,
+      "bg_record_pct": 41.35
+    },
+    {
+      "k": 20,
+      "levels": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "glp_pct": 9.45,
+      "supp_rate_pct": 5.73,
+      "n_pub": 28439,
+      "n_groups": 91,
+      "dm": 34928271,
+      "l2_ok": false,
+      "l2_viol_pct": 6.59,
+      "l3_viol_pct": 100.0,
+      "max_emd": 0.2509,
+      "homo_pct": 1.61,
+      "bg_group_pct": 26.37,
+      "bg_record_pct": 41.0
+    },
+    {
+      "k": 50,
+      "levels": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "glp_pct": 12.56,
+      "supp_rate_pct": 9.14,
+      "n_pub": 27413,
+      "n_groups": 60,
+      "dm": 34891775,
+      "l2_ok": false,
+      "l2_viol_pct": 1.67,
+      "l3_viol_pct": 100.0,
+      "max_emd": 0.2541,
+      "homo_pct": 1.07,
+      "bg_group_pct": 23.33,
+      "bg_record_pct": 41.31
+    }
+  ],
+  "l_rows": [
+    {
+      "l": 2,
+      "ok": false,
+      "viol_pct": 26.53
+    },
+    {
+      "l": 3,
+      "ok": false,
+      "viol_pct": 100.0
+    },
+    {
+      "l": 5,
+      "ok": false,
+      "viol_pct": 100.0
+    }
+  ],
+  "t_rows": [
+    {
+      "t": 0.1,
+      "satisfy_pct": 36.22,
+      "max_emd": 0.2514
+    },
+    {
+      "t": 0.2,
+      "satisfy_pct": 63.78,
+      "max_emd": 0.2514
+    },
+    {
+      "t": 0.3,
+      "satisfy_pct": 100.0,
+      "max_emd": 0.2514
+    }
+  ],
+  "linkage_pct": 0.0,
+  "linkage_orig_pct": 1.38
+}

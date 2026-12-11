@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>播放页</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .video-wrap { position: relative; height: 211px; background: #000; overflow: hidden; }
+  .video-wrap img.poster { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.3); transform-origin: 50% 22%; }
+  .video-shade { position: absolute; inset: 0; background: radial-gradient(120% 120% at 50% 50%, rgba(0,0,0,.1) 0%, rgba(0,0,0,.55) 100%); }
+  .corner-tip { position: absolute; top: 10px; right: 10px; padding: 2px 7px; border-radius: 4px; font-size: 10px;
+    color: rgba(255,255,255,.85); background: rgba(0,0,0,.5); }
+  .center-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .center-btn { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: rgba(16,18,24,.55); border: 1px solid rgba(255,255,255,.6); }
+  .center-tri { width:0; height:0; margin-left:5px; border-top:11px solid transparent; border-bottom:11px solid transparent; border-left:17px solid #fff; }
+
+  .ctrl { padding: 9px 12px 3px; background: rgba(18,21,27,.9); border-bottom: 1px solid rgba(255,255,255,.05); }
+  .time-row { display: flex; align-items: center; }
+  .time { width: 46px; font-size: 11px; color: #8C93A1; text-align: center; }
+  .slider { flex: 1; margin: 0 3px; position: relative; height: 18px; }
+  .slider .track { position: absolute; left: 0; right: 0; top: 8px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.14); }
+  .slider .fill { position: absolute; left: 0; top: 8px; height: 3px; border-radius: 2px; width: 34%; background: #7B61FF; }
+  .slider .knob { position: absolute; left: 34%; top: 3.5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  .btn-row { display: flex; align-items: center; margin-top: 3px; }
+  .ctrl-btn { flex: 1; height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ctrl-value { font-size: 13px; font-weight: 600; }
+  .ctrl-sub { margin-top: 2px; font-size: 10px; color: #8C93A1; }
+  .icon-play { width:0; height:0; border-top:6.5px solid transparent; border-bottom:6.5px solid transparent; border-left:10px solid #F2F4F8; }
+  .icon-full { position: relative; width: 14px; height: 13px; }
+  .icon-full i { position: absolute; width: 4.5px; height: 4.5px; border: 1.5px solid #F2F4F8; }
+  .icon-full i:nth-child(1) { left:0; top:0; border-right:0; border-bottom:0; }
+  .icon-full i:nth-child(2) { right:0; top:0; border-left:0; border-bottom:0; }
+  .icon-full i:nth-child(3) { left:0; bottom:0; border-right:0; border-top:0; }
+  .icon-full i:nth-child(4) { right:0; bottom:0; border-left:0; border-top:0; }
+
+  .info { padding: 14px 12px 4px; }
+  .title { font-size: 20px; font-weight: 700; letter-spacing: .5px; }
+  .meta { display: flex; align-items: center; margin-top: 5px; font-size: 11px; color: #8C93A1; }
+  .dot { margin: 0 5px; color: #4A505C; }
+  .tag-row { display: flex; align-items: center; margin-top: 8px; }
+  .tag { padding: 2px 7px; margin-right: 6px; border-radius: 4px; font-size: 11px; color: #B8A7FF;
+    background: rgba(123,97,255,.14); border: 1px solid rgba(123,97,255,.28); }
+  .score { margin-left: auto; font-size: 12px; font-weight: 600; color: #FFC24B; }
+  .stat-row { display: flex; align-items: center; margin-top: 13px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.06); }
+  .stat { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 38px; }
+  .stat-icon { font-size: 17px; line-height: 1; color: #8C93A1; }
+  .stat-label { margin-top: 4px; font-size: 11px; color: #8C93A1; }
+  .stat.active .stat-icon, .stat.active .stat-label { color: #FF5C7A; }
+
+  .panel { margin: 0 12px 12px; padding: 14px; border-radius: 12px; background: rgba(23,27,34,.92); border: 1px solid rgba(255,255,255,.06); }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .panel-title { font-size: 15px; font-weight: 600; }
+  .panel-tip { font-size: 12px; color: #8C93A1; }
+  .ep { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 66px; height: 54px;
+    margin-right: 8px; border-radius: 8px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07); }
+  .ep b { font-size: 14px; color: #D8DCE4; }
+  .ep span { margin-top: 3px; font-size: 10px; color: #7C828F; }
+  .ep.active { background: linear-gradient(135deg, rgba(123,97,255,.9), rgba(53,200,255,.85)); border-color: transparent; }
+  .ep.active b, .ep.active span { color: #fff; }
+
+  .desc { font-size: 13px; line-height: 1.75; color: #A8AEBA; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .desc-toggle { display: flex; align-items: center; justify-content: center; margin-top: 9px; font-size: 11px; color: #7B61FF; }
+  .desc-toggle i { width: 5px; height: 5px; margin-left: 5px; border-right: 1px solid #7B61FF; border-bottom: 1px solid #7B61FF; transform: rotate(45deg); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="sb-right">
+      <div class="signal"><i></i><i></i><i></i><i></i></div>
+      <div class="wifi"></div>
+      <div class="battery"><span></span></div>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="back"></div>
+    星际回响
+    <div class="capsule"><div class="dots"><i></i><i></i><i></i></div><div class="capsule-line"></div><div class="circle"></div></div>
+  </div>
+
+  <div class="video-wrap">
+    <img class="poster" src="img/c01.jpg">
+    <div class="video-shade"></div>
+    <div class="center-layer"><div class="center-btn"><div class="center-tri"></div></div></div>
+    <div class="corner-tip">高清 · 1.0x</div>
+  </div>
+
+  <div class="ctrl">
+    <div class="time-row">
+      <span class="time">01:12</span>
+      <div class="slider">
+        <div class="track"></div>
+        <div class="fill"></div>
+        <div class="knob"></div>
+      </div>
+      <span class="time">01:58:00</span>
+    </div>
+    <div class="btn-row">
+      <div class="ctrl-btn"><div class="icon-play"></div><span class="ctrl-sub">播放</span></div>
+      <div class="ctrl-btn"><span class="ctrl-value">1.0x</span><span class="ctrl-sub">倍速</span></div>
+      <div class="ctrl-btn"><span class="ctrl-value">高清</span><span class="ctrl-sub">清晰度</span></div>
+      <div class="ctrl-btn"><div class="icon-full"><i></i><i></i><i></i><i></i></div><span class="ctrl-sub">全屏</span></div>
+    </div>
+  </div>
+
+  <div class="info">
+    <div class="title">星际回响</div>
+    <div class="meta">
+      <span>128.6万次播放</span><span class="dot">·</span><span>2024</span>
+      <span class="dot">·</span><span>中国大陆</span><span class="dot">·</span><span>电影</span>
+    </div>
+    <div class="tag-row">
+      <span class="tag">科幻</span><span class="tag">冒险</span>
+      <span class="score">评分 9.4</span>
+    </div>
+    <div class="stat-row">
+      <div class="stat active"><span class="stat-icon">♥</span><span class="stat-label">5.2万</span></div>
+      <div class="stat"><span class="stat-icon">★</span><span class="stat-label">收藏</span></div>
+      <div class="stat"><span class="stat-icon">↗</span><span class="stat-label">分享</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><span class="panel-title">选集</span><span class="panel-tip">共 3 集 · 自动连播</span></div>
+    <div class="ep"><b>1</b><span>正片</span></div>
+    <div class="ep"><b>2</b><span>预告</span></div>
+    <div class="ep"><b>3</b><span>特辑</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><span class="panel-title">剧情简介</span><span class="panel-tip">片长 1小时58分</span></div>
+    <div class="desc">深空监听站的值班员在一次例行扫描中捕捉到一段重复信号，信号的编码方式与人类七十年前发射的第一颗卫星完全一致……</div>
+    <div class="desc-toggle">展开全部<i></i></div>
+  </div>
+</div>
+</body>
+</html>

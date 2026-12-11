@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="title">九九乘法表</view>
+  <view class="table">
+    <view class="row" wx:for="{{table}}" wx:for-item="row" wx:key="index">
+      <view class="cell" wx:for="{{row}}" wx:for-item="cell" wx:key="index">
+        <text class="expr">{{cell.left}}×{{cell.right}}={{cell.result}}</text>
+      </view>
+    </view>
+  </view>
+</view>

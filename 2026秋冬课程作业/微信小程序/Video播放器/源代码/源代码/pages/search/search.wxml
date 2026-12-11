@@ -1,0 +1,77 @@
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="input-box">
+      <view class="search-icon"></view>
+      <input
+        class="input"
+        value="{{keyword}}"
+        placeholder="搜索影片 / 类型 / 地区"
+        placeholder-class="input-placeholder"
+        confirm-type="search"
+        bindinput="onInput"
+        bindconfirm="onConfirm"
+      />
+      <view class="clear-btn" wx:if="{{keyword}}" bindtap="onClearInput">
+        <view class="clear-line"></view>
+        <view class="clear-line clear-line-2"></view>
+      </view>
+    </view>
+    <text class="search-btn" bindtap="onConfirm">搜索</text>
+  </view>
+
+  <!-- 未搜索：历史 + 热搜 -->
+  <block wx:if="{{!searched}}">
+    <view class="block" wx:if="{{history.length}}">
+      <view class="block-head">
+        <text class="block-title">搜索历史</text>
+        <text class="block-action" bindtap="clearHistory">清空</text>
+      </view>
+      <view class="chips">
+        <text class="chip" wx:for="{{history}}" wx:key="*this" bindtap="onChipTap" data-k="{{item}}">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="block-head">
+        <text class="block-title">热门搜索</text>
+        <text class="block-note">大家都在找</text>
+      </view>
+      <view class="chips">
+        <text
+          class="chip chip-hot"
+          wx:for="{{hotWords}}"
+          wx:key="*this"
+          bindtap="onChipTap"
+          data-k="{{item}}"
+        >{{item}}</text>
+      </view>
+    </view>
+
+    <view class="tips">
+      <text class="tips-title">搜索提示</text>
+      <text class="tips-item">· 支持按片名、类型、地区、标签检索</text>
+      <text class="tips-item">· 搜索记录仅保存在本机，可在上方一键清空</text>
+    </view>
+  </block>
+
+  <!-- 已搜索：结果 -->
+  <block wx:else>
+    <view class="result-head">
+      <text class="result-title">搜索结果</text>
+      <text class="result-count">{{results.length}} 个结果</text>
+    </view>
+
+    <view class="result-list">
+      <video-card wx:for="{{results}}" wx:key="id" video="{{item}}" />
+    </view>
+
+    <empty-state
+      wx:if="{{!results.length}}"
+      text="没有找到相关影片"
+      sub="换个关键词，或者去首页看看推荐"
+      action-text="回首页看看"
+      bind:action="goHome"
+    />
+  </block>
+</view>

@@ -1,0 +1,169 @@
+.card {
+  position: relative;
+  margin-bottom: 32rpx;
+  padding: 18rpx;
+  border-radius: 28rpx;
+  background: rgba(23, 27, 34, 0.92);
+  border: 1rpx solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.16s ease;
+}
+
+.card-hover {
+  transform: scale(0.985);
+}
+
+/* ---------- 封面 ---------- */
+.cover-box {
+  position: relative;
+  width: 100%;
+  height: 380rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: #1B1F27;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cover-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 180rpx;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+/* ---------- 评分角标 ---------- */
+.score {
+  position: absolute;
+  top: 18rpx;
+  left: 18rpx;
+  display: flex;
+  align-items: center;
+  height: 44rpx;
+  padding: 0 16rpx 0 12rpx;
+  border-radius: 22rpx;
+  background: rgba(12, 14, 18, 0.68);
+  backdrop-filter: blur(8rpx);
+}
+
+.score-star {
+  margin-right: 6rpx;
+  font-size: 22rpx;
+  line-height: 1;
+  color: #FFC24B;
+}
+
+.score-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #FFC24B;
+  letter-spacing: 0.5rpx;
+}
+
+/* ---------- 时长 ---------- */
+.duration {
+  position: absolute;
+  right: 18rpx;
+  bottom: 18rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 10rpx;
+  font-size: 22rpx;
+  color: #FFFFFF;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- 播放按钮 ---------- */
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 92rpx;
+  height: 92rpx;
+  margin: -46rpx 0 0 -46rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1rpx solid rgba(255, 255, 255, 0.45);
+}
+
+.play-tri {
+  width: 0;
+  height: 0;
+  margin-left: 8rpx;
+  border-top: 16rpx solid transparent;
+  border-bottom: 16rpx solid transparent;
+  border-left: 24rpx solid #FFFFFF;
+}
+
+/* ---------- 文本信息 ---------- */
+.info {
+  padding: 20rpx 8rpx 8rpx;
+}
+
+.title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #F2F4F8;
+  line-height: 1.4;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.tag {
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  color: #B8A7FF;
+  background: rgba(123, 97, 255, 0.16);
+  border: 1rpx solid rgba(123, 97, 255, 0.3);
+}
+
+.dot {
+  margin: 0 10rpx;
+  color: #4A505C;
+  font-size: 22rpx;
+}
+
+.meta-text {
+  font-size: 22rpx;
+  color: #8C93A1;
+}
+
+.desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #7C828F;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 榜单序号 ---------- */
+.rank {
+  position: absolute;
+  top: 26rpx;
+  left: 26rpx;
+  z-index: 3;
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #0E1014;
+  background: linear-gradient(135deg, #FFD36E, #FF9F45);
+}

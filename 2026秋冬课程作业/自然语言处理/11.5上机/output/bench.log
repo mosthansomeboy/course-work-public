@@ -1,0 +1,20 @@
+﻿训练集 1500 句，测试集 300 句
+[CWS] 训练完成，耗时 12.6s
+[CWS] 预测完成，耗时 0.2s
+[CWS] P=0.9204 R=0.9129 F1=0.9167
+[CWS-base] 训练完成，耗时 4.7s
+[CWS-base] P=0.9258 R=0.9181 F1=0.9219
+python.exe : D:\anaconda\envs\py310\lib\site-packages\jieba\_compat.py:18: UserWarning: pkg_resources is deprecated as 
+an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as
+ early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+所在位置 行:1 字符: 60
++ ... .5上机\code"; & "D:\anaconda\envs\py310\python.exe" exp2_cws_pos.py --t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\anaconda\env... Setuptools<81.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  import pkg_resources
+[jieba] P=0.8126 R=0.7759 F1=0.7938
+[POS] 训练完成，耗时 26.6s
+[POS] accuracy=0.9240
+已写出 output/exp2_metrics.json 与 output/exp2_errors.txt

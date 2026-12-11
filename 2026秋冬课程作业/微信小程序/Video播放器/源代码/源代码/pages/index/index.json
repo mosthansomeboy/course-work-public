@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "light",
+  "backgroundColor": "#0E1014",
+  "usingComponents": {
+    "video-card": "/components/video-card/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

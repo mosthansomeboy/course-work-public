@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#2C3E52",
+  "backgroundTextStyle": "light",
+  "usingComponents": {}
+}

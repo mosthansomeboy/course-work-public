@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="card">
+    <view class="title">求两个数的和</view>
+    <view class="subtitle">输入两个数，点击“计算”得到它们的和</view>
+
+    <!-- 第一个数 -->
+    <view class="input-group">
+      <text class="label">第一个数</text>
+      <input
+        class="input"
+        type="digit"
+        placeholder="请输入第一个数"
+        value="{{num1}}"
+        bindinput="onInputNum1"
+      />
+    </view>
+
+    <view class="plus">+</view>
+
+    <!-- 第二个数 -->
+    <view class="input-group">
+      <text class="label">第二个数</text>
+      <input
+        class="input"
+        type="digit"
+        placeholder="请输入第二个数"
+        value="{{num2}}"
+        bindinput="onInputNum2"
+      />
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="btn-row">
+      <button class="btn calc" hover-class="btn-hover" bindtap="onCalculate">计 算</button>
+      <button class="btn reset" hover-class="btn-hover" bindtap="onReset">重 置</button>
+    </view>
+
+    <!-- 计算结果 -->
+    <view class="result" wx:if="{{result !== null}}">
+      <view class="result-label">计算结果</view>
+      <view class="result-expr">{{expr}}</view>
+      <view class="result-num">{{result}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>发现</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .search-bar { display: flex; align-items: center; padding: 12px; }
+  .input-box { flex: 1; display: flex; align-items: center; height: 38px; padding: 0 10px; border-radius: 19px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
+  .search-icon { position: relative; width: 11px; height: 11px; margin-right: 7px; border: 1.5px solid #8C93A1; border-radius: 50%; }
+  .search-icon::after { content:""; position:absolute; right:-4.5px; bottom:-3.5px; width:6.5px; height:1.5px; background:#8C93A1; transform: rotate(45deg); }
+  .input-text { font-size: 13px; color: #F2F4F8; }
+  .clear-btn { margin-left: auto; position: relative; width: 17px; height: 17px; border-radius: 50%; background: rgba(255,255,255,.14); }
+  .clear-btn i { position: absolute; left: 4.5px; top: 8px; width: 8px; height: 1px; background: #C2C8D2; transform: rotate(45deg); }
+  .clear-btn i:last-child { transform: rotate(-45deg); }
+  .search-btn { margin-left: 10px; font-size: 14px; font-weight: 600; color: #A99BFF; }
+
+  .result-head { display: flex; align-items: baseline; justify-content: space-between; padding: 4px 14px 10px; }
+  .result-title { font-size: 15px; font-weight: 600; }
+  .result-count { font-size: 11px; color: #6C7280; }
+  .result-list { padding: 0 12px; }
+
+  .card { padding: 9px; border-radius: 14px; background: rgba(23,27,34,.92); border: 1px solid rgba(255,255,255,.06); margin-bottom: 14px; }
+  .cover-box { position: relative; height: 158px; border-radius: 10px; overflow: hidden; background: #1B1F27; }
+  .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shade { position: absolute; left:0; right:0; bottom:0; height: 80px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.72) 100%); }
+  .score { position: absolute; top: 9px; left: 9px; display: flex; align-items: center; height: 22px; padding: 0 8px 0 6px;
+    border-radius: 11px; background: rgba(12,14,18,.68); }
+  .score em { font-style: normal; font-size: 11px; color: #FFC24B; margin-right: 3px; }
+  .score span { font-size: 12px; font-weight: 600; color: #FFC24B; }
+  .duration { position: absolute; right: 9px; bottom: 9px; padding: 2px 7px; border-radius: 5px; font-size: 11px; background: rgba(0,0,0,.6); }
+  .play { position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.45); }
+  .play i { width:0; height:0; margin-left:4px; border-top:7px solid transparent; border-bottom:7px solid transparent; border-left:11px solid #fff; }
+  .info { padding: 9px 4px 3px; }
+  .title { font-size: 15px; font-weight: 600; }
+  .meta { display: flex; align-items: center; margin-top: 4px; }
+  .tag { padding: 1px 6px; border-radius: 3px; font-size: 10px; color: #B8A7FF; background: rgba(123,97,255,.16); border: 1px solid rgba(123,97,255,.3); }
+  .dot { margin: 0 5px; color: #4A505C; font-size: 11px; }
+  .meta-text { font-size: 11px; color: #8C93A1; }
+  .desc { margin-top: 4px; font-size: 11px; color: #7C828F; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="sb-right">
+      <div class="signal"><i></i><i></i><i></i><i></i></div>
+      <div class="wifi"></div>
+      <div class="battery"><span></span></div>
+    </div>
+  </div>
+
+  <div class="navbar">
+    发现
+    <div class="capsule"><div class="dots"><i></i><i></i><i></i></div><div class="capsule-line"></div><div class="circle"></div></div>
+  </div>
+
+  <div class="search-bar">
+    <div class="input-box">
+      <div class="search-icon"></div>
+      <span class="input-text">科幻</span>
+      <div class="clear-btn"><i></i><i></i></div>
+    </div>
+    <span class="search-btn">搜索</span>
+  </div>
+
+  <div class="result-head">
+    <span class="result-title">搜索结果</span>
+    <span class="result-count">2 个结果</span>
+  </div>
+
+  <div class="result-list">
+    <div class="card">
+      <div class="cover-box">
+        <img src="img/c01.jpg">
+        <div class="shade"></div>
+        <div class="score"><em>★</em><span>9.4</span></div>
+        <div class="duration">1小时58分</div>
+        <div class="play"><i></i></div>
+      </div>
+      <div class="info">
+        <div class="title">星际回响</div>
+        <div class="meta">
+          <span class="tag">科幻</span><span class="dot">·</span><span class="meta-text">2024</span>
+          <span class="dot">·</span><span class="meta-text">128.6万次播放</span>
+        </div>
+        <div class="desc">当信号穿过三百年，人类终于听见了回声</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cover-box">
+        <img src="img/c10.jpg">
+        <div class="shade"></div>
+        <div class="score"><em>★</em><span>9.2</span></div>
+        <div class="duration">25分钟</div>
+        <div class="play"><i></i></div>
+      </div>
+      <div class="info">
+        <div class="title">机械之心</div>
+        <div class="meta">
+          <span class="tag">科幻</span><span class="dot">·</span><span class="meta-text">2024</span>
+          <span class="dot">·</span><span class="meta-text">276.0万次播放</span>
+        </div>
+        <div class="desc">它学会了修复一切，除了自己</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tabbar-item"><img src="img/tab-home.png"><span>首页</span></div>
+    <div class="tabbar-item active"><img src="img/tab-search-active.png"><span>发现</span></div>
+    <div class="tabbar-item"><img src="img/tab-mine.png"><span>我的</span></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+﻿modelfile repr: <sklearn_crfsuite._fileresource.FileResource object at 0x0000024F609D4040>
+modelfile name: C:\Users\书衣\AppData\Local\Temp\modelqa3rkm0u.crfsuite
+exists: True
+size: 0
+python.exe : Traceback (most recent call last):
+所在位置 行:1 字符: 60
++ ... .5上机\code"; & "D:\anaconda\envs\py310\python.exe" _diag_crf.py 2>&1 | ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\书衣\Desktop\作业\2026秋冬课程作业\自然语言处理\11.5上机\code\_diag_crf.py", line 21, in <module>
+    print("closed:", crf.modelfile.closed)
+AttributeError: 'FileResource' object has no attribute 'closed'

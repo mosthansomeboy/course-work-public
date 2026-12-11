@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "经历",
+  "usingComponents": {
+    "section-card": "/components/section-card/section-card"
+  }
+}

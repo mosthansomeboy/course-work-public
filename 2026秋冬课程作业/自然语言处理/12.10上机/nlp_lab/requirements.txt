@@ -1,0 +1,10 @@
+torch>=2.9
+transformers>=4.40
+datasets>=3.0
+scikit-learn>=1.3
+pandas>=2.0
+rouge_score>=0.1.2
+jieba>=0.42.1
+matplotlib>=3.8
+# 中文 T5 / mT5 若使用 sentencepiece 版 tokenizer 需额外安装
+# sentencepiece>=0.2.0

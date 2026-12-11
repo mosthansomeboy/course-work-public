@@ -1,0 +1,8 @@
+﻿训练集 400 句，测试集 200 句
+[NER] 训练完成，耗时 1.9s
+[NER] 预测完成，耗时 0.2s
+[NER] P=0.7966 R=0.2527 F1=0.3837
+  PER: P=0.8654 R=0.2261 F1=0.3586 (gold=199)
+  LOC: P=0.8182 R=0.3125 F1=0.4523 (gold=288)
+  ORG: P=0.4000 R=0.0845 F1=0.1395 (gold=71)
+已写出 output/exp3_metrics.json 与 output/exp3_errors.txt

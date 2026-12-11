@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/accounts/accounts"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#3B5BDB",
+    "navigationBarTitleText": "账号密码缓存",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F2F4F8"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

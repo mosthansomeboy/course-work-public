@@ -1,0 +1,24 @@
+// utils/format.wxs —— 视图层可直接调用的纯函数
+// WXS 运行在视图层，不能使用 ES6 语法与 wx API
+
+function level(score) {
+  if (score >= 85) return '熟练';
+  if (score >= 75) return '掌握';
+  if (score >= 60) return '了解';
+  return '待加强';
+}
+
+function percent(score) {
+  return score + '%';
+}
+
+function maskPhone(phone) {
+  if (!phone || phone.length !== 11) return phone;
+  return phone.substring(0, 3) + '****' + phone.substring(7);
+}
+
+module.exports = {
+  level: level,
+  percent: percent,
+  maskPhone: maskPhone
+};

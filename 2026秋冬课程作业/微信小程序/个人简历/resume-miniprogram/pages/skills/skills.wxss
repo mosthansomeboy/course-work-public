@@ -1,0 +1,243 @@
+/* pages/skills/skills.wxss */
+.head {
+  padding: 20rpx 4rpx 8rpx;
+}
+
+.head-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #0b1b34;
+  letter-spacing: 2rpx;
+}
+
+.head-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  color: #a8b2c4;
+  letter-spacing: 2rpx;
+}
+
+/* ---------------- 雷达图 ---------------- */
+.radar-card {
+  margin-top: 24rpx;
+  padding: 32rpx 24rpx 16rpx;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 16rpx 44rpx rgba(16, 32, 64, 0.07);
+}
+
+.radar-hd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 8rpx;
+}
+
+.radar-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #14213a;
+}
+
+.radar-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #9aa6ba;
+}
+
+.radar-score {
+  display: flex;
+  align-items: baseline;
+}
+
+.radar-score-v {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #0f9e8a;
+  line-height: 1;
+}
+
+.radar-score-k {
+  margin-left: 6rpx;
+  font-size: 19rpx;
+  color: #9aa6ba;
+}
+
+.radar-canvas {
+  width: 100%;
+  height: 430rpx;
+}
+
+/* ---------------- 技能进度 ---------------- */
+.skill-card {
+  margin-top: 28rpx;
+  padding: 32rpx;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 16rpx 44rpx rgba(16, 32, 64, 0.07);
+}
+
+.card-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #0b1b34;
+}
+
+.card-title::before {
+  content: '';
+  width: 8rpx;
+  height: 26rpx;
+  margin-right: 14rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #33d6c0, #0f9e8a);
+}
+
+.core-switch {
+  display: flex;
+  align-items: center;
+}
+
+.core-label {
+  margin-right: 10rpx;
+  font-size: 20rpx;
+  color: #9aa6ba;
+}
+
+.core-switch switch {
+  transform: scale(0.78);
+  transform-origin: right center;
+}
+
+.skill {
+  margin-bottom: 26rpx;
+}
+
+.skill-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.skill-name-line {
+  display: flex;
+  align-items: center;
+}
+
+.skill-name {
+  font-size: 25rpx;
+  font-weight: 500;
+  color: #16233a;
+}
+
+.skill-group {
+  margin-left: 10rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  font-size: 18rpx;
+  color: #6f7d95;
+  background: #f1f4fa;
+}
+
+.skill-level {
+  font-size: 20rpx;
+  color: #8a94a6;
+}
+
+.bar {
+  position: relative;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: #eff3fa;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  background: linear-gradient(90deg, #33d6c0, #0f9e8a 60%, #2f6bff);
+  transform-origin: left center;
+  animation: barGrow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.skill-foot {
+  margin-top: 4rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #f1f4fa;
+  font-size: 19rpx;
+  color: #b3bccc;
+  text-align: center;
+}
+
+/* ---------------- 工具箱 ---------------- */
+.tool-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.tool-cell {
+  width: 48.6%;
+  margin-bottom: 20rpx;
+  padding: 26rpx;
+  border-radius: 22rpx;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, #ffffff, #f5f9ff);
+  border: 1rpx solid rgba(47, 107, 255, 0.08);
+  box-shadow: 0 10rpx 26rpx rgba(16, 32, 64, 0.05);
+}
+
+.tool-hover {
+  opacity: 0.82;
+  transform: scale(0.985);
+}
+
+.tool-cell-name {
+  display: block;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #14213a;
+}
+
+.tool-cell-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  color: #8a94a6;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rpx 0 20rpx;
+}
+
+.note-text {
+  margin-left: 8rpx;
+  font-size: 19rpx;
+  color: #9aa6ba;
+}

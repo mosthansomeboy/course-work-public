@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="card banner">
+    <view class="avatar">{{avatarText}}</view>
+    <view class="banner-text">
+      <view class="hello">欢迎回来</view>
+      <view class="account">{{currentAccount}}</view>
+    </view>
+  </view>
+
+  <view class="card stats">
+    <view class="stat">
+      <view class="stat-value">{{cachedCount}}</view>
+      <view class="stat-label">已缓存账号</view>
+    </view>
+    <view class="stat-line"></view>
+    <view class="stat">
+      <view class="stat-value">{{currentSize}} KB</view>
+      <view class="stat-label">缓存占用</view>
+    </view>
+    <view class="stat-line"></view>
+    <view class="stat">
+      <view class="stat-value">{{limitSize}} KB</view>
+      <view class="stat-label">容量上限</view>
+    </view>
+  </view>
+
+  <view class="card menu">
+    <view class="menu-item" bindtap="goAccounts">
+      <text class="menu-title">账号管理</text>
+      <text class="menu-desc">查看、显示密码、删除缓存记录</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-line"></view>
+    <view class="menu-item" bindtap="showRawData">
+      <text class="menu-title">查看缓存原始数据</text>
+      <text class="menu-desc">wx.getStorageInfoSync 列出所有 key</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <button class="btn danger logout" bindtap="handleLogout">退出登录</button>
+
+  <view class="tip">
+    退出登录只会清除 current_user 登录态，已保存的账号密码仍保留在本地缓存中，重新登录无需再次输入。
+  </view>
+</view>

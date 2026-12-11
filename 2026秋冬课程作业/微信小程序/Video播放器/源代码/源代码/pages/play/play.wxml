@@ -1,0 +1,175 @@
+<view class="page" wx:if="{{video}}">
+  <!-- ============ 播放器 ============ -->
+  <view class="player">
+    <video
+      id="player"
+      class="video"
+      src="{{src}}"
+      poster="{{poster}}"
+      autoplay="{{autoplay}}"
+      initial-time="{{initialTime}}"
+      controls="{{false}}"
+      show-center-play-btn="{{false}}"
+      show-fullscreen-btn="{{false}}"
+      object-fit="contain"
+      enable-progress-gesture="{{false}}"
+      bindplay="onPlay"
+      bindpause="onPause"
+      bindtimeupdate="onTimeUpdate"
+      bindended="onEnded"
+      binderror="onError"
+      bindloadedmetadata="onLoadedMetadata"
+      bindwaiting="onWaiting"
+      bindprogress="onProgressUpdate"
+      bindtap="onTapVideo"
+    ></video>
+
+    <!-- 暂停时展示中央播放按钮 -->
+    <view class="center-layer" wx:if="{{!playing}}" bindtap="togglePlay">
+      <view class="center-btn">
+        <view class="center-tri"></view>
+      </view>
+    </view>
+
+    <view class="corner-tip">{{qualityText}} · {{rateText}}</view>
+  </view>
+
+  <!-- ============ 自定义控制条 ============ -->
+  <view class="ctrl">
+    <view class="time-row">
+      <text class="time">{{currentText}}</text>
+      <slider
+        class="slider"
+        min="0"
+        max="100"
+        value="{{percent}}"
+        activeColor="#7B61FF"
+        backgroundColor="rgba(255,255,255,0.14)"
+        block-color="#FFFFFF"
+        block-size="12"
+        bindchange="onSeek"
+      />
+      <text class="time">{{durationText}}</text>
+    </view>
+
+    <view class="btn-row">
+      <view class="ctrl-btn" bindtap="togglePlay">
+        <view class="icon-play" wx:if="{{!playing}}"></view>
+        <view class="icon-pause" wx:else>
+          <view class="pause-bar"></view>
+          <view class="pause-bar"></view>
+        </view>
+        <text class="ctrl-text">{{playing ? '暂停' : '播放'}}</text>
+      </view>
+
+      <view class="ctrl-btn" bindtap="onRateTap">
+        <text class="ctrl-value">{{rateText}}</text>
+        <text class="ctrl-sub">倍速</text>
+      </view>
+
+      <view class="ctrl-btn" bindtap="onQualityTap">
+        <text class="ctrl-value">{{qualityText}}</text>
+        <text class="ctrl-sub">清晰度</text>
+      </view>
+
+      <view class="ctrl-btn" bindtap="onFullscreen">
+        <view class="icon-full">
+          <view class="corner tl"></view>
+          <view class="corner tr"></view>
+          <view class="corner bl"></view>
+          <view class="corner br"></view>
+        </view>
+        <text class="ctrl-sub">全屏</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 影片信息 ============ -->
+  <view class="info">
+    <text class="title">{{video.title}}</text>
+    <view class="meta">
+      <text>{{viewsText}}次播放</text>
+      <text class="dot">·</text>
+      <text>{{video.year}}</text>
+      <text class="dot">·</text>
+      <text>{{video.region}}</text>
+      <text class="dot">·</text>
+      <text>{{video.categoryName}}</text>
+    </view>
+
+    <view class="tag-row">
+      <text class="tag" wx:for="{{video.tags}}" wx:key="*this">{{item}}</text>
+      <text class="score">评分 {{video.score}}</text>
+    </view>
+
+    <view class="stat-row">
+      <view class="stat {{liked ? 'stat-active' : ''}}" bindtap="toggleLike">
+        <text class="stat-icon">♥</text>
+        <text class="stat-label">{{likeText}}</text>
+      </view>
+      <view class="stat {{isFav ? 'stat-active' : ''}}" bindtap="toggleFav">
+        <text class="stat-icon">★</text>
+        <text class="stat-label">{{isFav ? '已收藏' : '收藏'}}</text>
+      </view>
+      <button class="stat stat-share" open-type="share">
+        <text class="stat-icon">↗</text>
+        <text class="stat-label">分享</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- ============ 选集 ============ -->
+  <view class="panel" wx:if="{{video.episodes.length > 1}}">
+    <view class="panel-head">
+      <text class="panel-title">选集</text>
+      <text class="panel-tip">共 {{video.episodes.length}} 集 · 自动连播</text>
+    </view>
+    <scroll-view class="ep-scroll" scroll-x="{{true}}" enable-flex="{{true}}" show-scrollbar="{{false}}">
+      <view
+        class="ep {{index === episodeIndex ? 'ep-active' : ''}}"
+        wx:for="{{video.episodes}}"
+        wx:key="id"
+        bindtap="onEpisodeTap"
+        data-index="{{index}}"
+      >
+        <text class="ep-num">{{index + 1}}</text>
+        <text class="ep-name">{{item.title}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- ============ 简介 ============ -->
+  <view class="panel">
+    <view class="panel-head">
+      <text class="panel-title">剧情简介</text>
+      <text class="panel-tip">片长 {{videoDurationCN}}</text>
+    </view>
+    <text class="desc {{descExpanded ? 'desc-open' : ''}}">{{video.desc}}</text>
+    <view class="desc-toggle" bindtap="toggleDesc">
+      <text>{{descExpanded ? '收起' : '展开全部'}}</text>
+      <view class="arrow {{descExpanded ? 'arrow-up' : ''}}"></view>
+    </view>
+  </view>
+
+  <!-- ============ 相关推荐 ============ -->
+  <view class="panel">
+    <view class="panel-head">
+      <text class="panel-title">相关推荐</text>
+      <text class="panel-tip">根据你的观看偏好</text>
+    </view>
+    <view class="rel-list">
+      <view class="rel-item" wx:for="{{related}}" wx:key="id" bindtap="onRelatedTap" data-id="{{item.id}}">
+        <image class="rel-cover" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" />
+        <view class="rel-info">
+          <text class="rel-title">{{item.title}}</text>
+          <text class="rel-meta">{{item.durationText}} · 评分 {{item.score}}</text>
+        </view>
+        <view class="rel-play"><view class="rel-tri"></view></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-tip">内容仅用于课程演示 · 视界影院</view>
+</view>
+
+<empty-state wx:else text="影片不存在或已下架" sub="返回首页看看其他内容" />

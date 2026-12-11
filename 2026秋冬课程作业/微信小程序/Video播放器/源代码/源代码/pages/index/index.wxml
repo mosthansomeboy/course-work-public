@@ -1,0 +1,89 @@
+<view class="page">
+  <!-- 自定义导航区：品牌 + 搜索入口 -->
+  <view class="header" style="padding-top: {{statusBarHeight + 8}}px;">
+    <view class="brand">
+      <view class="brand-mark">
+        <view class="brand-tri"></view>
+      </view>
+      <view class="brand-text">
+        <text class="brand-name">视界影院</text>
+        <text class="brand-slogan">好片，随时开场</text>
+      </view>
+    </view>
+    <view class="search-entry" bindtap="goSearch">
+      <view class="search-icon"></view>
+      <text class="search-placeholder">搜索影片 / 导演 / 类型</text>
+    </view>
+  </view>
+
+  <!-- 轮播推荐 -->
+  <swiper
+    class="banner"
+    autoplay="{{true}}"
+    circular="{{true}}"
+    interval="4200"
+    duration="480"
+    indicator-dots="{{true}}"
+    indicator-color="rgba(255,255,255,0.22)"
+    indicator-active-color="#FFFFFF"
+  >
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <view class="banner-item" bindtap="onBannerTap" data-id="{{item.id}}">
+        <image class="banner-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="banner-mask"></view>
+        <view class="banner-content">
+          <view class="banner-badge">{{item.badge}}</view>
+          <text class="banner-title">{{item.title}}</text>
+          <text class="banner-sub">{{item.subtitle}}</text>
+          <view class="banner-actions">
+            <view class="banner-play">
+              <view class="banner-tri"></view>
+              <text>立即播放</text>
+            </view>
+            <text class="banner-time">{{item.durationText}}</text>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 继续观看 -->
+  <view class="continue" wx:if="{{continueWatching}}" bindtap="onContinueTap">
+    <image class="continue-cover" src="{{continueWatching.cover}}" mode="aspectFill" />
+    <view class="continue-info">
+      <text class="continue-label">继续观看</text>
+      <text class="continue-title">{{continueWatching.title}}</text>
+      <view class="continue-progress">
+        <view class="continue-bar">
+          <view class="continue-bar-inner" style="width: {{continueWatching.percent}}%"></view>
+        </view>
+        <text class="continue-time">已看 {{continueWatching.progressText}}</text>
+      </view>
+    </view>
+    <view class="continue-arrow"></view>
+  </view>
+
+  <!-- 分类栏 -->
+  <scroll-view class="cats" scroll-x="{{true}}" enable-flex="{{true}}" show-scrollbar="{{false}}">
+    <view
+      class="cat {{activeCat === item.key ? 'cat-active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="key"
+      bindtap="onCategoryTap"
+      data-key="{{item.key}}"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 列表 -->
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">{{sectionTitle}}</text>
+      <text class="section-count">{{total}} 部</text>
+    </view>
+
+    <video-card wx:for="{{list}}" wx:key="id" video="{{item}}" rank="{{index + 1 <= 3 ? index + 1 : 0}}" />
+
+    <empty-state wx:if="{{!list.length}}" text="该分类暂无内容" sub="换个分类看看吧" />
+    <view class="load-tip" wx:if="{{list.length}}">{{hasMore ? (loading ? '加载中…' : '上拉加载更多') : '已经到底啦'}}</view>
+  </view>
+</view>

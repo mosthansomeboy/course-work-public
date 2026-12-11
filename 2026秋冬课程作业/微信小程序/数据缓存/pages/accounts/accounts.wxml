@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="head">
+    <text class="head-title">本地缓存账号</text>
+    <text class="head-count">{{list.length}} / 条</text>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="card empty">
+    <view class="empty-icon">📭</view>
+    <view class="empty-text">还没有缓存任何账号</view>
+    <view class="empty-tip">返回登录页使用「注册并保存到本地」即可写入</view>
+  </view>
+
+  <view wx:else class="list">
+    <view class="card item" wx:for="{{list}}" wx:key="account">
+      <view class="item-main">
+        <view class="row">
+          <text class="item-label">账号</text>
+          <text class="item-value">{{item.account}}</text>
+        </view>
+        <view class="row">
+          <text class="item-label">密码</text>
+          <text class="item-value">{{item.visible ? item.password : item.mask}}</text>
+        </view>
+        <view class="row">
+          <text class="item-label">更新</text>
+          <text class="item-time">{{item.updateText}}</text>
+        </view>
+      </view>
+      <view class="item-ops">
+        <text class="op" data-index="{{index}}" bindtap="toggleVisible">{{item.visible ? '隐藏' : '显示'}}</text>
+        <text class="op danger-text" data-index="{{index}}" bindtap="handleRemove">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length > 0}}" class="footer">
+    <button class="btn danger" bindtap="handleClearAll">清空全部缓存</button>
+  </view>
+
+  <view class="tip">
+    密码以明文形式存放在本地缓存中，仅用于教学演示。真实项目应改为「服务端校验 + 本地只存 token」，或至少对密码做加密后再落盘。
+  </view>
+</view>

@@ -1,0 +1,99 @@
+# ===== 体积受限内容（GitHub 单文件 100MB 上限，仓库总量控制）=====
+
+# 视频
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
+*.flv
+*.mp3
+*.wav
+
+# 安装包 / 镜像 / 动态库
+*.exe
+*.msi
+*.msix
+*.iso
+*.dll
+*.so
+*.dylib
+
+# 模型权重
+*.pt
+*.pth
+*.onnx
+*.bin
+*.h5
+
+# 压缩包（如需查阅可联系作者）
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.bz2
+*.xz
+
+# ===== NLP 语料与训练产物（体积大，按实验报告说明自行下载）=====
+2026秋冬课程作业/自然语言处理/11.5上机/data/pfr_raw/
+2026秋冬课程作业/自然语言处理/11.5上机/data/pd_ner/
+2026秋冬课程作业/自然语言处理/11.5上机/data/*.jsonl
+2026秋冬课程作业/自然语言处理/11.5上机/data/blob.json
+2026秋冬课程作业/自然语言处理/11.26上机/nmt_lab/data/
+2026秋冬课程作业/自然语言处理/11.26上机/nmt_lab/outputs/
+*.jsonl
+*.train
+*.test
+*.dev
+
+# ===== 数据库文件（SQL 快照 .sql 保留）=====
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== IDE / 系统文件 =====
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时与构建产物 =====
+tmp/
+.tmp/
+.workbuddy/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+node_modules/
+dist/
+build/
+__MACOSX/
+
+# ===== 独立仓库子目录（在各自仓库维护）=====
+2026秋冬课程作业/编译原理/MiniC编译器/
+
+# ===== 个人隐私（证件照、含联系方式的二维码）=====
+2026秋冬课程作业/微信小程序/个人简历/photo.jpg
+2026秋冬课程作业/微信小程序/个人简历/resume-miniprogram/images/qrcode.png
+project.private.config.json
+
+# ===== 例外：小程序实验所需的音频资源 =====
+!2026秋冬课程作业/微信小程序/实验4-音乐播放器/**/*.mp3
+
+# Word/Office 临时锁文件
+~$*
+
+# ===== 预训练模型权重（体积过大，自行下载）=====
+2026秋冬课程作业/自然语言处理/12.10上机/nlp_lab/models/
+*.safetensors
+
+# ===== 本地备份、独立项目与旧文档（不进课程作业仓）=====
+作业_脱敏备份_*/
+帧率优化/
+拾光圣诞/
+课程作业归档README.md
+GitHub同步说明.md

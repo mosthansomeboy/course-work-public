@@ -1,0 +1,88 @@
+<view class="page">
+  <view class="nav" style="padding-top:{{statusBarHeight}}px">
+    <view class="nav-inner">
+      <view class="nav-btn tap" bindtap="goBack">
+        <image class="ico-back" src="/assets/icons/back.png"></image>
+      </view>
+      <text class="nav-title">城市管理</text>
+      <view class="nav-btn nav-btn--ghost"></view>
+    </view>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search-wrap">
+    <view class="search-box glass">
+      <image class="ico-search" src="/assets/icons/search.png"></image>
+      <input class="search-input" placeholder="搜索城市，如 郑州 / luoyang" placeholder-class="search-ph"
+        value="{{keyword}}" confirm-type="search" bindinput="onInput" bindconfirm="onConfirm" />
+      <view class="search-clear tap" wx:if="{{keyword}}" bindtap="clearKeyword">
+        <image class="ico-close" src="/assets/icons/close.png"></image>
+      </view>
+    </view>
+    <view class="search-tip">支持中文、拼音与省份名称；内置 86 个城市，其余城市（含境外）可用英文名搜索</view>
+  </view>
+
+  <!-- 已添加城市 -->
+  <view class="section-title">
+    <view class="dot"></view>
+    <text>已添加城市</text>
+  </view>
+  <view class="city-list">
+    <view class="city-row glass tap" wx:for="{{cities}}" wx:key="id">
+      <view class="city-main" data-index="{{index}}" bindtap="selectCity">
+        <text class="city-name">{{item.name}}</text>
+        <text class="city-adm">{{item.adm}}</text>
+        <text class="city-tag" wx:if="{{item.active}}">当前</text>
+      </view>
+      <view class="city-del tap" data-index="{{index}}" catchtap="deleteCity" wx:if="{{cities.length > 1}}">
+        <image class="ico-close" src="/assets/icons/close.png"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 定位 -->
+  <view class="locate-row glass tap" bindtap="locate">
+    <image class="ico-locate" src="/assets/icons/locate.png"></image>
+    <text class="locate-text">使用当前位置定位城市</text>
+    <text class="locate-arrow">›</text>
+  </view>
+
+  <!-- 搜索结果 -->
+  <block wx:if="{{keyword}}">
+    <view class="section-title">
+      <view class="dot"></view>
+      <text>搜索结果（{{results.length}}）</text>
+    </view>
+    <view class="city-list" wx:if="{{results.length > 0}}">
+      <view class="city-row glass tap" wx:for="{{results}}" wx:key="id" data-index="{{index}}" bindtap="pickCity">
+        <view class="city-main">
+          <text class="city-name">{{item.name}}</text>
+          <text class="city-adm">{{item.adm}}</text>
+        </view>
+        <text class="city-add">添加</text>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <text class="empty-title">没有找到相关城市</text>
+      <text class="empty-sub">换个关键词试试，或检查网络与接口密钥</text>
+    </view>
+  </block>
+
+  <!-- 热门城市 -->
+  <block wx:else>
+    <view class="section-title">
+      <view class="dot"></view>
+      <text>热门城市</text>
+    </view>
+    <view class="hot-grid">
+      <view class="hot-item glass tap" wx:for="{{hot}}" wx:key="id" data-index="{{index}}" bindtap="pickHot">
+        <text class="hot-name">{{item.name}}</text>
+        <text class="hot-adm">{{item.adm}}</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="safe-bottom"></view>
+</view>
+
+

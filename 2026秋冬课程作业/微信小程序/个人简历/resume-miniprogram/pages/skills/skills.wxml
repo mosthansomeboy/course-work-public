@@ -1,0 +1,77 @@
+<!-- pages/skills/skills.wxml -->
+<!-- 引入 WXS：视图层直接做熟练度分级，避免为纯展示逻辑来回 setData -->
+<wxs src="../../utils/format.wxs" module="fmt" />
+
+<view class="page">
+  <view class="head">
+    <text class="head-title">能力面板</text>
+    <text class="head-sub">SKILL RADAR · SELF ASSESSMENT</text>
+  </view>
+
+  <!-- ① 雷达图 -->
+  <view class="radar-card">
+    <view class="radar-hd">
+      <view>
+        <text class="radar-title">六维能力</text>
+        <text class="radar-sub">基于项目与课程实践的自评</text>
+      </view>
+      <view class="radar-score">
+        <text class="radar-score-v mono">{{avgScore}}</text>
+        <text class="radar-score-k">均分</text>
+      </view>
+    </view>
+    <canvas type="2d" id="radarCanvas" class="radar-canvas"></canvas>
+  </view>
+
+  <!-- ② 技能进度：switch 控制显示范围 -->
+  <view class="card skill-card">
+    <view class="card-hd">
+      <text class="card-title">技能熟练度</text>
+      <view class="core-switch">
+        <text class="core-label">只看核心</text>
+        <switch
+          checked="{{onlyCore}}"
+          color="#0f9e8a"
+          bindchange="handleCoreChange"
+        ></switch>
+      </view>
+    </view>
+
+    <view class="skill" wx:for="{{visibleSkills}}" wx:key="name">
+      <view class="skill-hd">
+        <view class="skill-name-line">
+          <text class="skill-name">{{item.name}}</text>
+          <text class="skill-group">{{item.group}}</text>
+        </view>
+        <text class="skill-level">{{fmt.level(item.score)}} · {{item.score}}</text>
+      </view>
+      <view class="bar">
+        <view class="bar-fill" style="width: {{item.score}}%;"></view>
+      </view>
+    </view>
+
+    <view class="skill-foot">
+      <text>数据为自评口径，可结合实际面试表现说明</text>
+    </view>
+  </view>
+
+  <!-- ③ 工具箱 -->
+  <view class="tool-grid">
+    <view
+      class="tool-cell"
+      wx:for="{{toolkit}}"
+      wx:key="name"
+      data-index="{{index}}"
+      bindtap="handleToolTap"
+      hover-class="tool-hover"
+    >
+      <text class="tool-cell-name">{{item.name}}</text>
+      <text class="tool-cell-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <view class="note">
+    <icon type="info" size="16" color="#9aa6ba"></icon>
+    <text class="note-text">技能项来自简历中的工具与课程实践，未做夸大</text>
+  </view>
+</view>

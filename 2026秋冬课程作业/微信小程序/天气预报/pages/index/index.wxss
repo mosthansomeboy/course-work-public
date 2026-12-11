@@ -1,0 +1,629 @@
+/* 首页样式：顶部信息 + 24 小时 + 7 天 + 空气质量 + 指标 + 生活指数 */
+
+.page {
+  position: relative;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+/* 顶部光晕，增强通透感 */
+.ambient {
+  position: absolute;
+  top: -160rpx;
+  right: -120rpx;
+  width: 620rpx;
+  height: 620rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 68%);
+  pointer-events: none;
+}
+
+/* ---------------- 导航 ---------------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nav-inner {
+  height: 88rpx;
+  padding: 0 28rpx 0 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  max-width: 420rpx;
+}
+
+.ico-pin {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 10rpx;
+  opacity: 0.92;
+}
+
+.nav-city {
+  font-size: 34rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  max-width: 300rpx;
+}
+
+.ico-down {
+  width: 22rpx;
+  height: 22rpx;
+  margin-left: 10rpx;
+  opacity: 0.8;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.nav-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16rpx;
+}
+
+.ico-refresh {
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.ico-more {
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------- 当前天气 ---------------- */
+.hero {
+  padding: 24rpx 48rpx 8rpx;
+}
+
+.hero-adm {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.66);
+  letter-spacing: 3rpx;
+  margin-bottom: 6rpx;
+}
+
+.hero-main {
+  display: flex;
+  align-items: center;
+}
+
+.hero-temp {
+  font-size: 168rpx;
+  line-height: 1;
+  font-weight: 200;
+  letter-spacing: -6rpx;
+  text-shadow: 0 6rpx 30rpx rgba(0, 0, 0, 0.16);
+}
+
+.hero-deg {
+  font-size: 64rpx;
+  font-weight: 200;
+  align-self: flex-start;
+  margin-top: 18rpx;
+  margin-left: 6rpx;
+}
+
+.hero-icon {
+  width: 176rpx;
+  height: 176rpx;
+  margin-left: auto;
+  margin-right: 8rpx;
+  filter: drop-shadow(0 10rpx 26rpx rgba(0, 0, 0, 0.22));
+}
+
+.hero-text {
+  font-size: 40rpx;
+  font-weight: 500;
+  margin-top: 2rpx;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.dot-sep {
+  margin: 0 14rpx;
+  opacity: 0.6;
+}
+
+.hero-tip {
+  display: inline-block;
+  margin-top: 20rpx;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ---------------- 天气提醒 ---------------- */
+.alert {
+  display: flex;
+  align-items: center;
+  margin: 18rpx 48rpx 0;
+  padding: 14rpx 22rpx;
+  border-radius: 20rpx;
+  background: rgba(0, 0, 0, 0.14);
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.alert-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #FFD479;
+  margin-right: 14rpx;
+  box-shadow: 0 0 12rpx rgba(255, 212, 121, 0.9);
+}
+
+.alert-text {
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* ---------------- 日出日落 ---------------- */
+.sun-card {
+  padding: 26rpx 28rpx 22rpx;
+}
+
+.sun-row {
+  display: flex;
+  align-items: center;
+}
+
+.sun-side {
+  width: 96rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.sun-side--right {
+  align-items: flex-end;
+}
+
+.sun-label {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.sun-time {
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-top: 4rpx;
+}
+
+.sun-mid {
+  flex: 1;
+  margin: 0 22rpx;
+}
+
+.sun-track {
+  position: relative;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.sun-track-fill {
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: linear-gradient(90deg, #FFD479 0%, #FFA86E 100%);
+}
+
+.sun-dot {
+  position: absolute;
+  top: -7rpx;
+  width: 20rpx;
+  height: 20rpx;
+  margin-left: -10rpx;
+  border-radius: 50%;
+  background: #FFF6E2;
+  box-shadow: 0 0 16rpx rgba(255, 212, 121, 0.95);
+}
+
+.sun-status {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.sun-foot {
+  margin-top: 18rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.1);
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------------- 区块 ---------------- */
+.block {
+  padding: 0 32rpx;
+  margin-top: 36rpx;
+}
+
+.card {
+  padding: 8rpx 20rpx;
+}
+
+/* ---------------- 24 小时 ---------------- */
+.hour-scroll {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.hour-list {
+  display: flex;
+  flex-direction: row;
+  padding: 10rpx 0 16rpx;
+}
+
+.hour-item {
+  flex: 0 0 auto;
+  width: 108rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14rpx 0 10rpx;
+  border-radius: 24rpx;
+}
+
+.hour-item:first-child {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hour-time {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hour-time--now {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.hour-icon {
+  width: 62rpx;
+  height: 62rpx;
+  margin: 14rpx 0 6rpx;
+}
+
+.hour-pop {
+  height: 28rpx;
+  font-size: 20rpx;
+  color: #9BD8FF;
+}
+
+.hour-temp {
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-top: 4rpx;
+}
+
+/* ---------------- 7 天 ---------------- */
+.day-card {
+  padding: 10rpx 24rpx;
+}
+
+.day-row {
+  display: flex;
+  align-items: center;
+  height: 100rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.09);
+}
+
+.day-row:last-child {
+  border-bottom: none;
+}
+
+.day-label {
+  width: 92rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.day-date {
+  width: 82rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.day-icon {
+  width: 54rpx;
+  height: 54rpx;
+}
+
+.day-text {
+  width: 136rpx;
+  margin-left: 12rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.day-temp {
+  width: 66rpx;
+  font-size: 26rpx;
+  text-align: right;
+}
+
+.day-temp--min {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.day-temp--max {
+  font-weight: 600;
+}
+
+.day-bar {
+  flex: 1;
+  height: 8rpx;
+  margin: 0 18rpx;
+  border-radius: 4rpx;
+  background: rgba(255, 255, 255, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.day-bar-fill {
+  position: absolute;
+  top: 0;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(90deg, #8ED6FF 0%, #FFD479 100%);
+}
+
+/* ---------------- 空气质量 ---------------- */
+.aqi-card {
+  padding: 28rpx 28rpx 24rpx;
+}
+
+.aqi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aqi-left {
+  display: flex;
+  align-items: center;
+}
+
+.aqi-badge {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1d2a36;
+}
+
+.aqi-info {
+  margin-left: 22rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.aqi-cat {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.aqi-sub {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.62);
+  margin-top: 6rpx;
+}
+
+.aqi-update {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.aqi-scale {
+  position: relative;
+  margin-top: 30rpx;
+  height: 12rpx;
+}
+
+.aqi-scale-bar {
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(90deg, #6FD08C 0%, #F5C453 30%, #F59853 52%, #EF6B6B 74%, #B87BE0 100%);
+}
+
+.aqi-pointer {
+  position: absolute;
+  top: -8rpx;
+  width: 4rpx;
+  height: 28rpx;
+  border-radius: 2rpx;
+  background: #ffffff;
+  box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.4);
+}
+
+.aqi-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.aqi-detail {
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.aqi-poll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.aqi-poll-k {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.aqi-poll-v {
+  font-size: 26rpx;
+  font-weight: 500;
+  margin-top: 6rpx;
+}
+
+/* ---------------- 详细指标 ---------------- */
+.metric-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 12rpx 0;
+}
+
+.metric {
+  width: 25%;
+  padding: 18rpx 4rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 1rpx solid rgba(255, 255, 255, 0.09);
+}
+
+.metric:nth-child(4n) {
+  border-right: none;
+}
+
+.metric-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.metric-value {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-top: 8rpx;
+}
+
+.metric-extra {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 2rpx;
+}
+
+/* ---------------- 生活指数 ---------------- */
+.index-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.index-item {
+  width: 31.6%;
+  margin-bottom: 18rpx;
+  padding: 26rpx 12rpx 22rpx;
+  border-radius: 26rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.index-badge {
+  width: 66rpx;
+  height: 66rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.index-name {
+  font-size: 24rpx;
+  margin-top: 14rpx;
+}
+
+.index-cat {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.62);
+  margin-top: 4rpx;
+}
+
+/* ---------------- 底部 ---------------- */
+.footer {
+  margin-top: 44rpx;
+  padding: 0 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 22rpx;
+}
+
+.footer-source {
+  display: flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.68);
+  margin-bottom: 8rpx;
+}
+
+.footer-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #9BD8FF;
+  margin-right: 10rpx;
+}
+
+.footer-time {
+  display: block;
+}
+
+.footer-note {
+  display: block;
+  margin-top: 10rpx;
+  opacity: 0.72;
+}
+

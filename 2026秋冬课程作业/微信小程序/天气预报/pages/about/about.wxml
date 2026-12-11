@@ -1,0 +1,85 @@
+<view class="page">
+  <view class="nav" style="padding-top:{{statusBarHeight}}px">
+    <view class="nav-inner">
+      <view class="nav-btn tap" bindtap="goBack">
+        <image class="ico-back" src="/assets/icons/back.png"></image>
+      </view>
+      <text class="nav-title">设置与说明</text>
+      <view class="nav-btn nav-btn--ghost"></view>
+    </view>
+  </view>
+
+  <!-- 数据源 -->
+  <view class="section-title">
+    <view class="dot"></view>
+    <text>天气数据源</text>
+  </view>
+  <view class="card glass">
+    <view class="opt tap" wx:for="{{sources}}" wx:key="key" data-key="{{item.key}}" bindtap="switchSource">
+      <view class="opt-main">
+        <text class="opt-name">{{item.name}}</text>
+        <text class="opt-desc">{{item.desc}}</text>
+      </view>
+      <view class="radio {{item.active ? 'radio--on' : ''}}">
+        <view class="radio-dot"></view>
+      </view>
+    </view>
+  </view>
+  <view class="hint">默认「自动」：配置密钥时优先和风天气，失败切百度天气；未配置密钥或都不可用时使用 Open-Meteo 真实数据，仍失败才展示内置演示数据。</view>
+
+  <!-- 密钥状态 -->
+  <view class="section-title">
+    <view class="dot"></view>
+    <text>接口密钥</text>
+  </view>
+  <view class="card glass">
+    <view class="kv">
+      <text class="kv-k">和风天气 KEY</text>
+      <text class="kv-v {{qweatherReady ? 'kv-v--ok' : 'kv-v--no'}}">{{qweatherReady ? '已配置' : '未配置'}}</text>
+    </view>
+    <view class="kv">
+      <text class="kv-k">百度地图 AK</text>
+      <text class="kv-v {{baiduReady ? 'kv-v--ok' : 'kv-v--no'}}">{{baiduReady ? '已配置' : '未配置'}}</text>
+    </view>
+    <view class="kv">
+      <text class="kv-k">Open-Meteo</text>
+      <text class="kv-v kv-v--ok">免密钥</text>
+    </view>
+    <view class="kv kv--last">
+      <text class="kv-k">配置文件</text>
+      <text class="kv-v">utils/config.js</text>
+    </view>
+  </view>
+  <view class="hint">和风与百度密钥留空时不会发起对应请求；Open-Meteo 无需密钥，因此不配置任何密钥也能看到真实天气。</view>
+
+  <!-- 缓存 -->
+  <view class="section-title">
+    <view class="dot"></view>
+    <text>缓存</text>
+  </view>
+  <view class="card glass">
+    <view class="kv tap" bindtap="clearCache">
+      <text class="kv-k">清除天气缓存</text>
+      <text class="kv-v">当前 {{cacheCount}} 条 ›</text>
+    </view>
+    <view class="kv kv--last">
+      <text class="kv-k">缓存有效期</text>
+      <text class="kv-v">10 分钟</text>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="section-title">
+    <view class="dot"></view>
+    <text>关于</text>
+  </view>
+  <view class="card glass about">
+    <text class="about-title">天气预报小程序 v{{version}}</text>
+    <text class="about-line">技术栈：原生微信小程序（WXML + WXSS + JS），无第三方框架</text>
+    <text class="about-line">接口：和风天气 Weather API v7 / GeoAPI v2、百度地图天气 API v1、Open-Meteo</text>
+    <text class="about-line">功能：实时天气、24 小时逐时（含降水概率）、7 天预报、日出日落、空气质量与污染物、生活指数、天气提醒、城市搜索与定位、下拉刷新、离线缓存与自动降级</text>
+    <text class="about-note">数据仅供参考，出行请以当地气象台发布信息为准。</text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

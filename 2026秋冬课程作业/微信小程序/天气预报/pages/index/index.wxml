@@ -1,0 +1,188 @@
+<view class="page" style="background:{{bg}}">
+  <view class="ambient"></view>
+
+  <!-- 顶部自定义导航 -->
+  <view class="nav" style="padding-top:{{statusBarHeight}}px">
+    <view class="nav-inner">
+      <view class="nav-left tap" bindtap="goCity">
+        <image class="ico-pin" src="/assets/icons/pin.png"></image>
+        <text class="nav-city ellipsis">{{city.name}}</text>
+        <image class="ico-down" src="/assets/icons/down.png"></image>
+      </view>
+      <view class="nav-actions">
+        <view class="nav-btn tap" bindtap="refresh">
+          <image class="ico-refresh {{refreshing ? 'spin' : ''}}" src="/assets/icons/refresh.png"></image>
+        </view>
+        <view class="nav-btn tap" bindtap="goAbout">
+          <image class="ico-more" src="/assets/icons/more.png"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 当前天气 -->
+  <view class="hero">
+    <view class="hero-adm">{{city.adm}}</view>
+    <view class="hero-main">
+      <text class="hero-temp">{{now.temp}}</text>
+      <text class="hero-deg">°</text>
+      <image class="hero-icon" src="{{now.icon}}"></image>
+    </view>
+    <view class="hero-text">{{now.text}}</view>
+    <view class="hero-meta">
+      <text>最高 {{high}}° / 最低 {{low}}°</text>
+      <text class="dot-sep">·</text>
+      <text>体感 {{now.feelsLike}}°</text>
+    </view>
+    <view class="hero-tip" wx:if="{{tipText}}">{{tipText}}</view>
+  </view>
+
+  <!-- 天气提醒 -->
+  <view class="alert" wx:if="{{alert.show}}">
+    <text class="alert-dot"></text>
+    <text class="alert-text">{{alert.text}}</text>
+  </view>
+
+  <!-- 24 小时预报 -->
+  <view class="block">
+    <view class="section-title">
+      <view class="dot"></view>
+      <text>24 小时预报</text>
+    </view>
+    <view class="glass card">
+      <scroll-view class="hour-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+        <view class="hour-list">
+          <view class="hour-item" wx:for="{{hourly}}" wx:key="time">
+            <text class="hour-time {{index === 0 ? 'hour-time--now' : ''}}">{{item.time}}</text>
+            <image class="hour-icon" src="{{item.icon}}"></image>
+            <text class="hour-pop" wx:if="{{item.popText}}">{{item.popText}}</text>
+            <text class="hour-pop" wx:else> </text>
+            <text class="hour-temp">{{item.temp}}°</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 7 天预报 -->
+  <view class="block">
+    <view class="section-title">
+      <view class="dot"></view>
+      <text>7 天预报</text>
+    </view>
+    <view class="glass card day-card">
+      <view class="day-row" wx:for="{{daily}}" wx:key="date">
+        <text class="day-label">{{item.dateLabel}}</text>
+        <text class="day-date">{{item.shortDate}}</text>
+        <image class="day-icon" src="{{item.iconDay}}"></image>
+        <text class="day-text ellipsis">{{item.textDay}}</text>
+        <text class="day-temp day-temp--min">{{item.tempMin}}°</text>
+        <view class="day-bar">
+          <view class="day-bar-fill" style="left:{{item.barLeft}}%;width:{{item.barWidth}}%"></view>
+        </view>
+        <text class="day-temp day-temp--max">{{item.tempMax}}°</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日出日落 -->
+  <view class="block" wx:if="{{sun.show}}">
+    <view class="section-title">
+      <view class="dot"></view>
+      <text>日出日落</text>
+    </view>
+    <view class="glass card sun-card">
+      <view class="sun-row">
+        <view class="sun-side">
+          <text class="sun-label">日出</text>
+          <text class="sun-time">{{sun.rise}}</text>
+        </view>
+        <view class="sun-mid">
+          <view class="sun-track">
+            <view class="sun-track-fill" style="width:{{sun.percent}}%"></view>
+            <view class="sun-dot" style="left:{{sun.percent}}%"></view>
+          </view>
+          <text class="sun-status">{{sun.status}}</text>
+        </view>
+        <view class="sun-side sun-side--right">
+          <text class="sun-label">日落</text>
+          <text class="sun-time">{{sun.set}}</text>
+        </view>
+      </view>
+      <view class="sun-foot">白昼时长 {{sun.duration}}</view>
+    </view>
+  </view>
+
+  <!-- 空气质量 -->
+  <view class="block" wx:if="{{hasAqi}}">
+    <view class="section-title">
+      <view class="dot"></view>
+      <text>空气质量</text>
+    </view>
+    <view class="glass card aqi-card">
+      <view class="aqi-head">
+        <view class="aqi-left">
+          <view class="aqi-badge" style="background:{{aqi.color}}">{{aqi.value}}</view>
+          <view class="aqi-info">
+            <text class="aqi-cat">空气质量 {{aqi.category}}</text>
+            <text class="aqi-sub">{{aqi.sub}}</text>
+          </view>
+        </view>
+        <text class="aqi-update">{{aqi.time}}</text>
+      </view>
+      <view class="aqi-scale">
+        <view class="aqi-scale-bar"></view>
+        <view class="aqi-pointer" style="left:{{aqi.percent}}%"></view>
+      </view>
+      <view class="aqi-legend">
+        <text>优</text>
+        <text>良</text>
+        <text>轻度</text>
+        <text>中度</text>
+        <text>重度</text>
+      </view>
+      <view class="aqi-detail" wx:if="{{aqi.hasDetail}}">
+        <view class="aqi-poll" wx:for="{{aqi.detail}}" wx:key="k">
+          <text class="aqi-poll-k">{{item.k}}</text>
+          <text class="aqi-poll-v">{{item.v}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 详细指标 -->
+  <view class="block">
+    <view class="metric-grid glass card">
+      <view class="metric" wx:for="{{metrics}}" wx:key="label">
+        <text class="metric-label">{{item.label}}</text>
+        <text class="metric-value">{{item.value}}</text>
+        <text class="metric-extra">{{item.extra}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生活指数 -->
+  <view class="block">
+    <view class="section-title">
+      <view class="dot"></view>
+      <text>生活指数</text>
+    </view>
+    <view class="index-grid">
+      <view class="index-item glass tap" wx:for="{{indices}}" wx:key="name" data-index="{{index}}" bindtap="showIndex">
+        <view class="index-badge">{{item.badge}}</view>
+        <text class="index-name">{{item.name}}</text>
+        <text class="index-cat">{{item.category}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer">
+    <view class="footer-source">
+      <text class="footer-dot"></text>
+      <text>数据来源：{{sourceLabel}}</text>
+    </view>
+    <text class="footer-time">{{updateText}} · 下拉可刷新</text>
+    <text class="footer-note">数据仅供参考，出行请以当地气象台发布为准</text>
+  </view>
+</view>

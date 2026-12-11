@@ -1,0 +1,4 @@
+华为eNSP网络模拟器安装详细教程：https://bbs.huaweicloud.com/blogs/422935
+
+华为ensp报错:启动设备AR1失败.错误代码:40.详细:启动失败!
+https://blog.csdn.net/Dontla/article/details/134564070?utm_source=miniapp_weixin

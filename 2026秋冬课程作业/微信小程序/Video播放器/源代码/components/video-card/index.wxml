@@ -1,0 +1,31 @@
+<view class="card" hover-class="card-hover" hover-stay-time="80" bindtap="onTap">
+  <view class="rank" wx:if="{{rank > 0}}">{{rank}}</view>
+
+  <view class="cover-box">
+    <image class="cover" src="{{video.cover}}" mode="aspectFill" lazy-load="{{true}}" />
+    <view class="cover-shade"></view>
+
+    <view class="score" wx:if="{{scoreText}}">
+      <text class="score-star">★</text>
+      <text class="score-text">{{scoreText}}</text>
+    </view>
+
+    <view class="duration">{{durationText}}</view>
+
+    <view class="play">
+      <view class="play-tri"></view>
+    </view>
+  </view>
+
+  <view class="info">
+    <text class="title">{{video.title}}</text>
+    <view class="meta">
+      <text class="tag">{{tagText}}</text>
+      <text class="dot">·</text>
+      <text class="meta-text">{{video.year}}</text>
+      <text class="dot">·</text>
+      <text class="meta-text">{{viewsText}}次播放</text>
+    </view>
+    <text class="desc">{{video.subtitle}}</text>
+  </view>
+</view>

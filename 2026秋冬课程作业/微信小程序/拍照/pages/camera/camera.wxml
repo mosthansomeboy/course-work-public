@@ -1,0 +1,71 @@
+<!-- 拍照页：camera 组件实时预览 + takePhoto 拍照 -->
+<view class="page" style="padding-top: {{statusBarHeight}}px;">
+
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="title-row">
+      <text class="title">随手拍</text>
+      <view class="badge">{{photoCount}} 张</view>
+    </view>
+    <text class="subtitle">点一下快门，记录此刻</text>
+  </view>
+
+  <!-- 取景框 -->
+  <view class="stage">
+    <camera
+      class="preview"
+      device-position="{{devicePosition}}"
+      flash="{{flash}}"
+      resolution="high"
+      binderror="onCameraError"
+    ></camera>
+
+    <!-- 三分线参考线 -->
+    <view class="grid">
+      <view class="grid-line horizontal" style="top: 33.33%"></view>
+      <view class="grid-line horizontal" style="top: 66.66%"></view>
+      <view class="grid-line vertical" style="left: 33.33%"></view>
+      <view class="grid-line vertical" style="left: 66.66%"></view>
+    </view>
+
+    <!-- 角标 -->
+    <view class="stage-tag">{{flash === 'on' ? '闪光开' : '闪光关'}}</view>
+
+    <!-- 未授权遮罩 -->
+    <view wx:if="{{cameraDenied}}" class="denied">
+      <text class="denied-title">相机未授权</text>
+      <text class="denied-desc">需要访问摄像头才能拍照</text>
+      <view class="denied-btn" bindtap="openSetting">去开启权限</view>
+    </view>
+  </view>
+
+  <!-- 控制区 -->
+  <view class="controls">
+    <view class="ghost {{flash === 'on' ? 'ghost-on' : ''}}" bindtap="toggleFlash">
+      <text class="ghost-label">闪光</text>
+      <text class="ghost-value">{{flash === 'on' ? '开' : '关'}}</text>
+    </view>
+
+    <view class="shutter {{shooting ? 'shutter-busy' : ''}}" bindtap="takePhoto" hover-class="shutter-hover">
+      <view class="shutter-core"></view>
+    </view>
+
+    <view class="ghost" bindtap="switchCamera">
+      <text class="ghost-label">镜头</text>
+      <text class="ghost-value">{{devicePosition === 'back' ? '后置' : '前置'}}</text>
+    </view>
+  </view>
+
+  <!-- 相册入口 -->
+  <view class="album" bindtap="goAlbum" hover-class="album-hover">
+    <image wx:if="{{lastPhoto}}" class="album-thumb" src="{{lastPhoto}}" mode="aspectFill"></image>
+    <view wx:else class="album-thumb album-empty">
+      <text class="album-empty-text">空</text>
+    </view>
+    <view class="album-info">
+      <text class="album-title">照片墙</text>
+      <text class="album-desc">{{photoCount ? '最近一张已保存，去浏览全部照片' : '还没有照片，先拍一张试试'}}</text>
+    </view>
+    <text class="album-arrow">›</text>
+  </view>
+</view>

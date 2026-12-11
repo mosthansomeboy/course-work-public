@@ -1,0 +1,10 @@
+{
+  "capital_gain_0_to_1": 1135,
+  "orig_capital_gain_eq_1": 0,
+  "cand_total": 10177,
+  "per_bit": 159.015625,
+  "bit_counts_min": 127,
+  "bit_counts_max": 189,
+  "age_rel_err_pct": 2.9228681705150668,
+  "gamma_05_cand": 15249
+}

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "正在播放",
+  "navigationBarBackgroundColor": "#0E1014",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#0E1014",
+  "usingComponents": {
+    "empty-state": "/components/empty-state/index"
+  }
+}

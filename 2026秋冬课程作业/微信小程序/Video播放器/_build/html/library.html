@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>我的片单</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .tabs { display: flex; padding: 12px 12px 4px; gap: 8px; }
+  .tab { display: flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 17px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07); }
+  .tab-text { font-size: 13px; color: #9AA1AC; }
+  .tab-count { margin-left: 5px; font-size: 10px; color: #6C7280; }
+  .tab.active { background: linear-gradient(135deg,#7B61FF,#35C8FF); border-color: transparent; }
+  .tab.active .tab-text, .tab.active .tab-count { color: #fff; }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px 6px; }
+  .toolbar span { font-size: 11px; color: #6C7280; }
+  .toolbar .danger { color: #FF8093; }
+
+  .list { padding: 4px 12px 0; }
+  .row { display: flex; align-items: center; padding: 8px 8px 8px 9px; margin-bottom: 10px; border-radius: 11px;
+    background: rgba(23,27,34,.92); border: 1px solid rgba(255,255,255,.05); }
+  .row-main { flex: 1; display: flex; align-items: center; overflow: hidden; }
+  .cover-box { position: relative; width: 98px; height: 55px; border-radius: 6px; overflow: hidden; background: #1B1F27; flex-shrink: 0; }
+  .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.55); }
+  .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(0,0,0,.45); }
+  .progress i { display: block; height: 100%; background: linear-gradient(90deg,#7B61FF,#35C8FF); }
+  .row-info { flex: 1; margin-left: 10px; overflow: hidden; }
+  .row-title { display: block; font-size: 14px; font-weight: 600; color: #EEF1F6; }
+  .row-sub { display: block; margin-top: 4px; font-size: 11px; color: #9AA1AC; }
+  .row-time { display: block; margin-top: 4px; font-size: 10px; color: #6C7280; }
+  .row-meta { display: flex; align-items: center; margin-top: 4px; }
+  .row-tag { padding: 1px 5px; margin-right: 6px; border-radius: 3px; font-size: 10px; color: #B8A7FF; background: rgba(123,97,255,.14); }
+  .row-score { font-size: 10px; color: #FFC24B; }
+  .row-del { position: relative; width: 28px; height: 28px; margin-left: 6px; border-radius: 50%;
+    background: rgba(255,255,255,.05); flex-shrink: 0; }
+  .row-del i { position: absolute; left: 8.5px; top: 13.5px; width: 11px; height: 1px; background: #8C93A1; transform: rotate(45deg); }
+  .row-del i:last-child { transform: rotate(-45deg); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="sb-right">
+      <div class="signal"><i></i><i></i><i></i><i></i></div>
+      <div class="wifi"></div>
+      <div class="battery"><span></span></div>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="back"></div>
+    我的片单
+    <div class="capsule"><div class="dots"><i></i><i></i><i></i></div><div class="capsule-line"></div><div class="circle"></div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active"><span class="tab-text">观看历史</span><span class="tab-count">5</span></div>
+    <div class="tab"><span class="tab-text">我的收藏</span><span class="tab-count">3</span></div>
+  </div>
+
+  <div class="toolbar"><span>共 5 条记录</span><span class="danger">清空</span></div>
+
+  <div class="list">
+    <div class="row">
+      <div class="row-main">
+        <div class="cover-box">
+          <img src="img/c03.jpg">
+          <div class="progress"><i style="width:62%"></i></div>
+        </div>
+        <div class="row-info">
+          <span class="row-title ellipsis">城市漫游者</span>
+          <span class="row-sub">看到 18:24 / 45:00</span>
+          <span class="row-time">12分钟前</span>
+        </div>
+      </div>
+      <div class="row-del"><i></i><i></i></div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="cover-box">
+          <img src="img/c01.jpg">
+          <div class="progress"><i style="width:34%"></i></div>
+        </div>
+        <div class="row-info">
+          <span class="row-title ellipsis">星际回响</span>
+          <span class="row-sub">看到 01:12 / 01:58:00</span>
+          <span class="row-time">2小时前</span>
+        </div>
+      </div>
+      <div class="row-del"><i></i><i></i></div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="cover-box">
+          <img src="img/c06.jpg">
+          <div class="progress"><i style="width:96%"></i></div>
+        </div>
+        <div class="row-info">
+          <span class="row-title ellipsis">一分钟料理</span>
+          <span class="row-sub">看到 09:36 / 10:00</span>
+          <span class="row-time">昨天 21:08</span>
+        </div>
+      </div>
+      <div class="row-del"><i></i><i></i></div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="cover-box">
+          <img src="img/c05.jpg">
+          <div class="progress"><i style="width:18%"></i></div>
+        </div>
+        <div class="row-info">
+          <span class="row-title ellipsis">夏日大作战</span>
+          <span class="row-sub">看到 04:19 / 24:00</span>
+          <span class="row-time">3天前</span>
+        </div>
+      </div>
+      <div class="row-del"><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

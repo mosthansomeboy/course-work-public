@@ -1,0 +1,99 @@
+.banner {
+  display: flex;
+  align-items: center;
+  padding: 40rpx 36rpx;
+  background: linear-gradient(135deg, #3B5BDB 0%, #6C8CFF 100%);
+  color: #FFFFFF;
+}
+
+.avatar {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  font-weight: 700;
+  margin-right: 28rpx;
+}
+
+.hello {
+  font-size: 26rpx;
+  opacity: 0.85;
+}
+
+.account {
+  margin-top: 8rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 36rpx 0;
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #3B5BDB;
+}
+
+.stat-label {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8A90A2;
+}
+
+.stat-line {
+  width: 2rpx;
+  height: 56rpx;
+  background: #EEF1F6;
+}
+
+.menu {
+  margin-top: 24rpx;
+  padding: 0 32rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  min-height: 120rpx;
+}
+
+.menu-title {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.menu-desc {
+  flex: 1;
+  margin-left: 16rpx;
+  font-size: 22rpx;
+  color: #8A90A2;
+}
+
+.arrow {
+  font-size: 40rpx;
+  color: #C5CBD8;
+  line-height: 1;
+}
+
+.menu-line {
+  height: 2rpx;
+  background: #EEF1F6;
+}
+
+.logout {
+  margin-top: 48rpx;
+}

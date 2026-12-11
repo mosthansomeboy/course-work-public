@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "发现",
+  "usingComponents": {
+    "video-card": "/components/video-card/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

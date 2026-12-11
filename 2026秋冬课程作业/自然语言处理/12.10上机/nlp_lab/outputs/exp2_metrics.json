@@ -1,0 +1,30 @@
+{
+  "model": "google/mt5-base",
+  "prompt": "(原始文本，无前缀)",
+  "device": "cuda",
+  "train_size": 1500,
+  "eval_size": 200,
+  "epochs": 3,
+  "batch_size": 8,
+  "lr": 0.001,
+  "max_input_len": 512,
+  "max_new_tokens": 64,
+  "zero_shot": {
+    "rouge1": 0.0961,
+    "rouge2": 0.0335,
+    "rougeL": 0.092,
+    "seconds": 9.5
+  },
+  "fine_tuned": {
+    "rouge1": 0.2049,
+    "rouge2": 0.072,
+    "rougeL": 0.1929,
+    "seconds": 47.5,
+    "train_seconds": 1253.0
+  },
+  "avg_len": {
+    "reference": 17.9,
+    "zero_shot": 22.0,
+    "fine_tuned": 14.8
+  }
+}

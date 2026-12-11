@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>播放页-下屏</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .scroll-body { position: absolute; top: 88px; left: 0; right: 0; bottom: 0; overflow: hidden; }
+  .panel { margin: 0 12px 12px; padding: 14px; border-radius: 12px; background: rgba(23,27,34,.92); border: 1px solid rgba(255,255,255,.06); }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .panel-title { font-size: 15px; font-weight: 600; }
+  .panel-tip { font-size: 12px; color: #8C93A1; }
+  .ep-row { display: flex; gap: 8px; }
+  .ep { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 66px; height: 54px;
+    border-radius: 8px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07); }
+  .ep b { font-size: 14px; color: #D8DCE4; }
+  .ep span { margin-top: 3px; font-size: 10px; color: #7C828F; }
+  .ep.active { background: linear-gradient(135deg, rgba(123,97,255,.9), rgba(53,200,255,.85)); border-color: transparent; }
+  .ep.active b, .ep.active span { color: #fff; }
+
+  .desc { font-size: 13px; line-height: 1.75; color: #A8AEBA; }
+  .desc-toggle { display: flex; align-items: center; justify-content: center; margin-top: 9px; font-size: 11px; color: #7B61FF; }
+  .desc-toggle i { width: 5px; height: 5px; margin-left: 5px; border-right: 1px solid #7B61FF; border-bottom: 1px solid #7B61FF; transform: rotate(-135deg); }
+
+  .rel { display: flex; align-items: center; padding: 7px 0; }
+  .rel-thumb { width: 100px; height: 56px; border-radius: 6px; overflow: hidden; flex-shrink: 0; background: #1B1F27; }
+  .rel-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.5); }
+  .rel-info { flex: 1; margin-left: 10px; overflow: hidden; }
+  .rel-title { display: block; font-size: 14px; font-weight: 600; color: #E6E9EF; }
+  .rel-meta { display: block; margin-top: 4px; font-size: 11px; color: #7C828F; }
+  .rel-play { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: rgba(123,97,255,.16); }
+  .rel-play i { width:0; height:0; margin-left:2px; border-top:4.5px solid transparent; border-bottom:4.5px solid transparent; border-left:7px solid #B8A7FF; }
+  .footer-tip { padding: 8px 0 30px; text-align: center; font-size: 10px; color: #4A505C; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar">
+    <span>9:41</span>
+    <div class="sb-right">
+      <div class="signal"><i></i><i></i><i></i><i></i></div>
+      <div class="wifi"></div>
+      <div class="battery"><span></span></div>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="back"></div>
+    星际回响
+    <div class="capsule"><div class="dots"><i></i><i></i><i></i></div><div class="capsule-line"></div><div class="circle"></div></div>
+  </div>
+
+  <div class="scroll-body">
+    <div class="panel" style="margin-top:-18px;">
+      <div class="panel-head"><span class="panel-title">选集</span><span class="panel-tip">共 3 集 · 自动连播</span></div>
+      <div class="ep-row">
+        <div class="ep"><b>1</b><span>正片</span></div>
+        <div class="ep"><b>2</b><span>预告片</span></div>
+        <div class="ep"><b>3</b><span>特辑</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">剧情简介</span><span class="panel-tip">片长 1小时58分</span></div>
+      <div class="desc">
+        深空监听站的值班员在一次例行扫描中捕捉到一段重复信号，信号的编码方式与人类七十年前发射的第一颗卫星完全一致。为了确认信号的来源，一支由天体物理学家、语言学家与退役宇航员组成的队伍踏上远征，而他们要在旅程尽头面对的，是一段被刻意隐藏的历史。
+      </div>
+      <div class="desc-toggle">收起<i></i></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">相关推荐</span><span class="panel-tip">根据你的观看偏好</span></div>
+      <div class="rel">
+        <div class="rel-thumb"><img src="img/c08.jpg"></div>
+        <div class="rel-info"><span class="rel-title">逆光飞行</span><span class="rel-meta">1小时50分 · 评分 8.6</span></div>
+        <div class="rel-play"><i></i></div>
+      </div>
+      <div class="rel">
+        <div class="rel-thumb"><img src="img/c02.jpg"></div>
+        <div class="rel-info"><span class="rel-title">山谷里的信号</span><span class="rel-meta">1小时44分 · 评分 8.8</span></div>
+        <div class="rel-play"><i></i></div>
+      </div>
+      <div class="rel">
+        <div class="rel-thumb"><img src="img/c04.jpg"></div>
+        <div class="rel-info"><span class="rel-title">极地笔记</span><span class="rel-meta">50分钟 · 评分 9.6</span></div>
+        <div class="rel-play"><i></i></div>
+      </div>
+      <div class="rel">
+        <div class="rel-thumb"><img src="img/c10.jpg"></div>
+        <div class="rel-info"><span class="rel-title">机械之心</span><span class="rel-meta">25分钟 · 评分 9.2</span></div>
+        <div class="rel-play"><i></i></div>
+      </div>
+    </div>
+
+    <div class="footer-tip">内容仅用于课程演示 · 视界影院</div>
+  </div>
+</div>
+</body>
+</html>

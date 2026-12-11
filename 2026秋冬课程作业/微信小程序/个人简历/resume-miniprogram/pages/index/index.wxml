@@ -1,0 +1,155 @@
+<!-- pages/index/index.wxml -->
+<view class="page page--index">
+
+  <!-- 滚动后浮出的吸顶导航 -->
+  <view class="nav-fixed {{navSolid ? 'nav-fixed--on' : ''}}" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-fixed-bar" style="height: {{navHeight}}px;">
+      <text class="nav-fixed-title">个人简历</text>
+    </view>
+  </view>
+
+  <!-- ① 自定义导航：状态栏 + 标题，高度由胶囊按钮反推 -->
+  <view class="hero">
+    <view class="hero-grid"></view>
+    <view class="hero-glow hero-glow--a"></view>
+    <view class="hero-glow hero-glow--b"></view>
+
+    <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+    <view class="nav-bar" style="height: {{navHeight}}px;">
+      <text class="nav-title">个人简历</text>
+      <text class="nav-sub mono">RESUME / 2026</text>
+    </view>
+
+    <!-- ② 个人信息区 -->
+    <view class="hero-main">
+      <view class="profile-row">
+        <view class="avatar-ring">
+          <view class="avatar">{{profile.initial}}</view>
+          <view class="avatar-badge">CET-6</view>
+        </view>
+        <view class="profile-info">
+          <view class="name-line">
+            <text class="name">{{profile.name}}</text>
+            <text class="name-meta">{{profile.gender}} · {{profile.age}}岁</text>
+          </view>
+          <text class="tagline">{{profile.tagline}}</text>
+          <view class="chip-row">
+            <text class="tag tag--dark">求职意向 {{profile.intent}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="meta-grid">
+        <view class="meta-item">
+          <text class="meta-k">期望城市</text>
+          <text class="meta-v">{{profile.city}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-k">期望薪资</text>
+          <text class="meta-v">{{profile.salary}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-k">当前学历</text>
+          <text class="meta-v">本科在读</text>
+        </view>
+      </view>
+
+      <!-- ③ 轮播：三张能力亮点卡 -->
+      <swiper
+        class="hl-swiper"
+        autoplay
+        circular
+        interval="4000"
+        duration="600"
+        current="{{current}}"
+        bindchange="handleSwiperChange"
+      >
+        <swiper-item wx:for="{{highlights}}" wx:key="title">
+          <view class="hl-card">
+            <text class="hl-kicker">{{item.kicker}}</text>
+            <text class="hl-title">{{item.title}}</text>
+            <text class="hl-desc">{{item.desc}}</text>
+          </view>
+        </swiper-item>
+      </swiper>
+      <view class="dots">
+        <view
+          class="dot {{index === current ? 'dot--on' : ''}}"
+          wx:for="{{highlights}}"
+          wx:key="title"
+        ></view>
+      </view>
+
+      <!-- ④ 操作区 -->
+      <view class="hero-actions">
+        <button class="btn btn-primary" open-type="share" hover-class="btn-hover">分享简历</button>
+        <button class="btn btn-ghost" bindtap="handleCall" hover-class="btn-hover">电话沟通</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- ⑤ 数据卡：上浮叠在头图上 -->
+  <view class="stat-card fade-up">
+    <view class="stat-item" wx:for="{{stats}}" wx:key="label">
+      <view class="stat-num">
+        <text>{{item.value}}</text>
+        <text class="stat-unit">{{item.unit}}</text>
+      </view>
+      <text class="stat-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- ⑥ 快捷入口：navigator 直接跳页 -->
+  <view class="grid-card">
+    <navigator
+      class="grid-item grid-item--{{item.theme}}"
+      wx:for="{{shortcuts}}"
+      wx:key="label"
+      url="{{item.url}}"
+      hover-class="grid-hover"
+    >
+      <view class="grid-icon">{{item.glyph}}</view>
+      <view class="grid-text">
+        <text class="grid-label">{{item.label}}</text>
+        <text class="grid-desc">{{item.desc}}</text>
+      </view>
+      <text class="grid-arrow">›</text>
+    </navigator>
+  </view>
+
+  <!-- ⑦ 精选经历：自定义组件承载分组 -->
+  <view class="sec-wrap">
+    <section-card title="精选经历" extra="查看全部" bind:extratap="goExperience">
+      <view class="tl">
+        <view class="tl-item" wx:for="{{timeline}}" wx:key="title">
+          <view class="tl-axis">
+            <view class="tl-dot"></view>
+            <view class="tl-line" wx:if="{{index !== timeline.length - 1}}"></view>
+          </view>
+          <view class="tl-body">
+            <view class="tl-head">
+              <text class="tl-title">{{item.title}}</text>
+              <text class="tl-period mono">{{item.period}}</text>
+            </view>
+            <text class="tl-org">{{item.org}}</text>
+            <text class="tl-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </section-card>
+  </view>
+
+  <!-- ⑧ 邮件快捷条 -->
+  <view class="mail-bar">
+    <view class="mail-left">
+      <text class="mail-label">邮箱</text>
+      <text class="mail-value mono">{{profile.email}}</text>
+    </view>
+    <button class="mail-btn" bindtap="handleCopyEmail">复制</button>
+  </view>
+
+  <view class="foot">
+    <text class="foot-text">点击底部「联系」可直接投递岗位意向</text>
+  </view>
+  <view style="height: {{safeBottom}}px;"></view>
+</view>

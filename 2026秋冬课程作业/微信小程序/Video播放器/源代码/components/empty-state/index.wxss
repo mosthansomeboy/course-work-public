@@ -1,0 +1,51 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 40rpx;
+}
+
+/* 用 CSS 勾勒一台"显示器"，避免引入额外图片资源 */
+.empty-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.empty-screen {
+  width: 132rpx;
+  height: 92rpx;
+  border-radius: 14rpx;
+  border: 4rpx solid #2C323C;
+  background: linear-gradient(135deg, rgba(123, 97, 255, 0.18), rgba(53, 200, 255, 0.12));
+}
+
+.empty-stand {
+  width: 56rpx;
+  height: 8rpx;
+  margin-top: 10rpx;
+  border-radius: 4rpx;
+  background: #2C323C;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #B4BAC6;
+}
+
+.empty-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #6C7280;
+  text-align: center;
+}
+
+.empty-action {
+  margin-top: 36rpx;
+  padding: 16rpx 48rpx;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #7B61FF, #35C8FF);
+}

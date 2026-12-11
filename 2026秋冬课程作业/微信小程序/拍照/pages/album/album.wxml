@@ -1,0 +1,37 @@
+<!-- 照片墙：网格浏览 + 全屏预览 + 长按删除 -->
+<view class="page">
+
+  <view class="header">
+    <view class="header-left">
+      <text class="title">照片墙</text>
+      <text class="desc">共 {{photos.length}} 张 · 点开可左右滑动预览</text>
+    </view>
+    <view class="header-actions">
+      <view wx:if="{{photos.length}}" class="btn ghost-btn" bindtap="clearAll">清空</view>
+      <view class="btn primary-btn" bindtap="goCamera">去拍照</view>
+    </view>
+  </view>
+
+  <view wx:if="{{photos.length}}" class="grid">
+    <view
+      class="cell"
+      wx:for="{{photos}}"
+      wx:key="id"
+      data-index="{{index}}"
+      bindtap="preview"
+      bindlongpress="onLongPress"
+    >
+      <image class="cell-img" src="{{item.path}}" mode="aspectFill" lazy-load></image>
+      <view class="cell-meta">{{item.timeText}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <view class="empty-icon">
+      <view class="empty-lens"></view>
+    </view>
+    <text class="empty-title">还没有照片</text>
+    <text class="empty-desc">回到拍照页，点一下快门开始记录</text>
+    <view class="btn primary-btn empty-btn" bindtap="goCamera">去拍第一张</view>
+  </view>
+</view>

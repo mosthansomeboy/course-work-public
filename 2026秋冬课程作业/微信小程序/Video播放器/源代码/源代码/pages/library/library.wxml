@@ -1,0 +1,71 @@
+<view class="page">
+  <!-- 顶部切换 -->
+  <view class="tabs">
+    <view class="tab {{tab === 'history' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="history">
+      <text class="tab-text">观看历史</text>
+      <text class="tab-count">{{history.length}}</text>
+    </view>
+    <view class="tab {{tab === 'favorite' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="favorite">
+      <text class="tab-text">我的收藏</text>
+      <text class="tab-count">{{favorites.length}}</text>
+    </view>
+  </view>
+
+  <!-- 工具条 -->
+  <view class="toolbar" wx:if="{{tab === 'history' ? history.length : favorites.length}}">
+    <text class="toolbar-text">
+      共 {{tab === 'history' ? history.length : favorites.length}} 条记录
+    </text>
+    <text class="toolbar-action" bindtap="onClearAll">清空</text>
+  </view>
+
+  <!-- 历史列表 -->
+  <view class="list" wx:if="{{tab === 'history' && history.length}}">
+    <view class="row" wx:for="{{history}}" wx:key="videoId">
+      <view class="row-main" bindtap="onItemTap" data-id="{{item.videoId}}" data-ep="{{item.episodeIndex}}">
+        <view class="cover-box">
+          <image class="cover" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" />
+          <view class="progress"><view class="progress-inner" style="width: {{item.percent}}%"></view></view>
+        </view>
+        <view class="row-info">
+          <text class="row-title">{{item.title}}</text>
+          <text class="row-sub">看到 {{item.progressText}} / {{item.durationText}}</text>
+          <text class="row-time">{{item.timeText}}</text>
+        </view>
+      </view>
+      <view class="row-del" bindtap="onDelete" data-id="{{item.videoId}}" data-type="history">
+        <view class="del-line"></view>
+        <view class="del-line del-line-2"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收藏列表 -->
+  <view class="list" wx:if="{{tab === 'favorite' && favorites.length}}">
+    <view class="row" wx:for="{{favorites}}" wx:key="videoId">
+      <view class="row-main" bindtap="onItemTap" data-id="{{item.videoId}}" data-ep="0">
+        <image class="cover cover-fav" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" />
+        <view class="row-info">
+          <text class="row-title">{{item.title}}</text>
+          <view class="row-meta">
+            <text class="row-tag" wx:if="{{item.tagText}}">{{item.tagText}}</text>
+            <text class="row-score">评分 {{item.score}}</text>
+          </view>
+          <text class="row-time">收藏于 {{item.timeText}}</text>
+        </view>
+      </view>
+      <view class="row-del" bindtap="onDelete" data-id="{{item.videoId}}" data-type="favorite">
+        <view class="del-line"></view>
+        <view class="del-line del-line-2"></view>
+      </view>
+    </view>
+  </view>
+
+  <empty-state
+    wx:if="{{tab === 'history' ? !history.length : !favorites.length}}"
+    text="{{emptyText}}"
+    sub="{{emptySub}}"
+    action-text="去首页逛逛"
+    bind:action="goHome"
+  />
+</view>

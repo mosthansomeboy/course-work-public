@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="hero">
+    <view class="logo">🔐</view>
+    <view class="title">账号密码本地缓存</view>
+    <view class="subtitle">wx.setStorageSync · getStorageSync · removeStorageSync</view>
+  </view>
+
+  <view class="card form">
+    <view class="field">
+      <text class="label">账号</text>
+      <input
+        class="input"
+        type="text"
+        value="{{account}}"
+        placeholder="请输入账号，如 stu2026"
+        placeholder-class="ph"
+        maxlength="20"
+        bindinput="onAccountInput"
+      />
+    </view>
+    <view class="line"></view>
+    <view class="field">
+      <text class="label">密码</text>
+      <input
+        class="input"
+        password="{{!showPassword}}"
+        value="{{password}}"
+        placeholder="请输入密码，不少于 6 位"
+        placeholder-class="ph"
+        maxlength="20"
+        bindinput="onPasswordInput"
+      />
+      <text class="eye" bindtap="togglePassword">{{showPassword ? '隐藏' : '显示'}}</text>
+    </view>
+  </view>
+
+  <view class="options">
+    <view class="remember" bindtap="toggleRemember">
+      <view class="checkbox {{remember ? 'checked' : ''}}">
+        <text wx:if="{{remember}}">✓</text>
+      </view>
+      <text class="remember-text">记住账号和密码</text>
+    </view>
+    <text class="link" bindtap="goAccounts">已存 {{cachedCount}} 个账号 ›</text>
+  </view>
+
+  <button class="btn primary" bindtap="handleLogin">登 录</button>
+  <button class="btn ghost register" bindtap="handleRegister">注册并保存到本地</button>
+
+  <view class="tip">
+    演示要点：注册时用 wx.setStorageSync 把账号密码写入本地缓存；登录时用 wx.getStorageSync 取出比对；
+    开启「记住账号和密码」后，重新进入小程序会自动回填。
+  </view>
+</view>

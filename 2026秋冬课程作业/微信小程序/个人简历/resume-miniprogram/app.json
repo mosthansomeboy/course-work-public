@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/experience/experience",
+    "pages/skills/skills",
+    "pages/contact/contact"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0A1830",
+    "navigationBarTitleText": "苏某某 · 个人简历",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F3F6FB",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#8A94A6",
+    "selectedColor": "#0F9E8A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-on.png"
+      },
+      {
+        "pagePath": "pages/experience/experience",
+        "text": "经历",
+        "iconPath": "images/tab-exp.png",
+        "selectedIconPath": "images/tab-exp-on.png"
+      },
+      {
+        "pagePath": "pages/skills/skills",
+        "text": "技能",
+        "iconPath": "images/tab-skills.png",
+        "selectedIconPath": "images/tab-skills-on.png"
+      },
+      {
+        "pagePath": "pages/contact/contact",
+        "text": "联系",
+        "iconPath": "images/tab-contact.png",
+        "selectedIconPath": "images/tab-contact-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

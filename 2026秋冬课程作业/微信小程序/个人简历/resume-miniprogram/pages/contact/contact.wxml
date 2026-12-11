@@ -1,0 +1,150 @@
+<!-- pages/contact/contact.wxml -->
+<view class="page">
+  <view class="head">
+    <text class="head-title">联系我</text>
+    <text class="head-sub">CONTACT · 24H 内回复</text>
+  </view>
+
+  <!-- ① 名片卡：深色 + 二维码 -->
+  <view class="name-card">
+    <view class="nc-glow"></view>
+    <view class="nc-top">
+      <view class="nc-avatar">苏</view>
+      <view class="nc-info">
+        <text class="nc-name">{{profile.name}}</text>
+        <text class="nc-role">网络 / 系统安全 · 2026 届</text>
+        <view class="nc-tags">
+          <text class="tag tag--dark">{{profile.city}}</text>
+          <text class="tag tag--dark">{{profile.salary}}</text>
+        </view>
+      </view>
+      <image class="nc-qr" src="/images/qrcode.png" mode="aspectFit"></image>
+    </view>
+
+    <view class="nc-lines">
+      <view class="nc-line" data-type="phone" bindtap="handleCopy" hover-class="nc-hover">
+        <text class="nc-k">电话</text>
+        <text class="nc-v mono">{{profile.phone}}</text>
+        <text class="nc-copy">复制</text>
+      </view>
+      <view class="nc-line" data-type="email" bindtap="handleCopy" hover-class="nc-hover">
+        <text class="nc-k">邮箱</text>
+        <text class="nc-v mono">{{profile.email}}</text>
+        <text class="nc-copy">复制</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ② 表单：多样化表单组件 -->
+  <form bindsubmit="handleSubmit" report-submit>
+    <view class="form-card">
+      <view class="form-title">发送岗位意向</view>
+
+      <view class="field">
+        <text class="field-label">称呼</text>
+        <input
+          class="field-input"
+          name="name"
+          placeholder="如：王女士 / 李经理"
+          placeholder-class="ph"
+          maxlength="20"
+        />
+      </view>
+
+      <view class="field">
+        <text class="field-label">联系方式</text>
+        <input
+          class="field-input"
+          name="contact"
+          type="text"
+          placeholder="手机号或邮箱"
+          placeholder-class="ph"
+          maxlength="40"
+        />
+      </view>
+
+      <view class="field">
+        <text class="field-label">意向城市</text>
+        <picker
+          class="field-picker"
+          mode="selector"
+          range="{{cities}}"
+          value="{{cityIndex}}"
+          bindchange="handleCityChange"
+        >
+          <view class="picker-value">
+            <text>{{cities[cityIndex]}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="field field--block">
+        <text class="field-label">求职类型</text>
+        <radio-group class="radio-row" bindchange="handleJobTypeChange">
+          <label class="radio-item" wx:for="{{jobTypes}}" wx:key="value">
+            <radio value="{{item.value}}" checked="{{jobType === item.value}}" color="#0f9e8a" />
+            <text class="radio-text">{{item.label}}</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="field field--block">
+        <text class="field-label">关注方向</text>
+        <checkbox-group class="check-row" bindchange="handleFocusChange">
+          <label class="check-item" wx:for="{{focuses}}" wx:key="name">
+            <checkbox value="{{item.name}}" checked="{{item.on}}" color="#0f9e8a" />
+            <text class="check-text">{{item.name}}</text>
+          </label>
+        </checkbox-group>
+      </view>
+
+      <view class="field field--block">
+        <view class="field-label-row">
+          <text class="field-label">期望薪资上限</text>
+          <text class="slider-value mono">{{salary}}K</text>
+        </view>
+        <slider
+          min="6"
+          max="11"
+          step="1"
+          value="{{salary}}"
+          activeColor="#0f9e8a"
+          backgroundColor="#e7ecf4"
+          block-size="18"
+          bindchange="handleSalaryChange"
+        />
+      </view>
+
+      <view class="field">
+        <text class="field-label">接受出差</text>
+        <switch checked="{{acceptTravel}}" color="#0f9e8a" bindchange="handleTravelChange" />
+      </view>
+
+      <view class="field field--block">
+        <text class="field-label">补充说明</text>
+        <textarea
+          class="field-textarea"
+          name="message"
+          placeholder="可填岗位 JD、面试时间等信息"
+          placeholder-class="ph"
+          maxlength="200"
+          auto-height
+        />
+      </view>
+
+      <view class="agree-row">
+        <switch checked="{{agree}}" color="#0f9e8a" bindchange="handleAgreeChange" />
+        <text class="agree-text">同意将以上信息用于本次求职沟通</text>
+      </view>
+
+      <button class="submit-btn" form-type="submit" hover-class="submit-hover">提交意向</button>
+      <text class="form-tip">表单仅保存在本机，用于演示交互流程</text>
+    </view>
+  </form>
+
+  <!-- ③ 快捷拨号 -->
+  <button class="call-btn" bindtap="handleCall">
+    <text class="call-text">一键拨号 {{profile.phone}}</text>
+  </button>
+</view>

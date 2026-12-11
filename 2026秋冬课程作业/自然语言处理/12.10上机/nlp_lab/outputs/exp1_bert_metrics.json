@@ -1,0 +1,51 @@
+{
+  "model": "bert-base-chinese",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "train_size": 8249,
+  "valid_size": 1178,
+  "test_size": 1178,
+  "epochs": 3,
+  "batch_size": 32,
+  "lr": 2e-05,
+  "max_len": 128,
+  "train_seconds": 143.1,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.32790052151495175,
+      "valid_loss": 0.22955276895510524,
+      "valid_acc": 0.9168081494057725,
+      "valid_f1_macro": 0.9168043124198267
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.16674923521372698,
+      "valid_loss": 0.22011521301771464,
+      "valid_acc": 0.9295415959252971,
+      "valid_f1_macro": 0.9295403265499664
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.09493547193561644,
+      "valid_loss": 0.23827941441222242,
+      "valid_acc": 0.9439728353140917,
+      "valid_f1_macro": 0.9439532871972318
+    }
+  ],
+  "test_loss": 0.18010706839298732,
+  "test_acc": 0.9490662139219015,
+  "test_f1_macro": 0.9490662139219015,
+  "test_f1_weighted": 0.9490662139219015,
+  "confusion_matrix": [
+    [
+      559,
+      19
+    ],
+    [
+      41,
+      559
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n          负面     0.9317    0.9671    0.9491       578\n          正面     0.9671    0.9317    0.9491       600\n\n    accuracy                         0.9491      1178\n   macro avg     0.9494    0.9494    0.9491      1178\nweighted avg     0.9497    0.9491    0.9491      1178\n"
+}
